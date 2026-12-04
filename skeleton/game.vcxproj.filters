@@ -44,12 +44,6 @@
     <ClCompile Include="ForceSystem.cpp">
       <Filter>ForceSystem</Filter>
     </ClCompile>
-    <ClCompile Include="Particle.cpp">
-      <Filter>Particles</Filter>
-    </ClCompile>
-    <ClCompile Include="Proyectile.cpp">
-      <Filter>Particles</Filter>
-    </ClCompile>
     <ClCompile Include="BoxGeometry.cpp">
       <Filter>Geometry</Filter>
     </ClCompile>
@@ -88,6 +82,36 @@
     </ClCompile>
     <ClCompile Include="LiquidDragForceEmissor.cpp">
       <Filter>ForceSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="Practica5\EjerciciosCuaterniones.cpp">
+      <Filter>Practica5</Filter>
+    </ClCompile>
+    <ClCompile Include="Practica5\EscenaJoints.cpp">
+      <Filter>Practica5</Filter>
+    </ClCompile>
+    <ClCompile Include="Practica5\EscenaSolidosRigidos.cpp">
+      <Filter>Practica5</Filter>
+    </ClCompile>
+    <ClCompile Include="Practica5\GravedadSR.cpp">
+      <Filter>Practica5</Filter>
+    </ClCompile>
+    <ClCompile Include="Practica5\SistemaSolidoRigido.cpp">
+      <Filter>Practica5</Filter>
+    </ClCompile>
+    <ClCompile Include="Practica5\SolidoRigido.cpp">
+      <Filter>Practica5</Filter>
+    </ClCompile>
+    <ClCompile Include="Practica5\TorbellinoSR.cpp">
+      <Filter>Practica5</Filter>
+    </ClCompile>
+    <ClCompile Include="Practica5\VientoSR.cpp">
+      <Filter>Practica5</Filter>
+    </ClCompile>
+    <ClCompile Include="Particle.cpp">
+      <Filter>Particles</Filter>
+    </ClCompile>
+    <ClCompile Include="Proyectile.cpp">
+      <Filter>Particles</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -145,9 +169,6 @@
     <ClInclude Include="ForceSystem.h">
       <Filter>ForceSystem</Filter>
     </ClInclude>
-    <ClInclude Include="Proyectile.h">
-      <Filter>Particles</Filter>
-    </ClInclude>
     <ClInclude Include="BoxGeometry.h">
       <Filter>Geometry</Filter>
     </ClInclude>
@@ -156,9 +177,6 @@
     </ClInclude>
     <ClInclude Include="ParticleSystem.h">
       <Filter>ParticleSystem</Filter>
-    </ClInclude>
-    <ClInclude Include="Particle.h">
-      <Filter>Particles</Filter>
     </ClInclude>
     <ClInclude Include="Scene4.h">
       <Filter>Scenes</Filter>
@@ -193,6 +211,42 @@
     <ClInclude Include="LiquidDragForceEmissor.h">
       <Filter>ForceSystem</Filter>
     </ClInclude>
+    <ClInclude Include="Practica5\EjerciciosCuaterniones.h">
+      <Filter>Practica5</Filter>
+    </ClInclude>
+    <ClInclude Include="Practica5\EscenaJoints.h">
+      <Filter>Practica5</Filter>
+    </ClInclude>
+    <ClInclude Include="Practica5\EscenaSolidosRigidos.h">
+      <Filter>Practica5</Filter>
+    </ClInclude>
+    <ClInclude Include="Practica5\GeneradorFuerzaSR.h">
+      <Filter>Practica5</Filter>
+    </ClInclude>
+    <ClInclude Include="Practica5\GravedadSR.h">
+      <Filter>Practica5</Filter>
+    </ClInclude>
+    <ClInclude Include="Practica5\RegistroFuerzasSR.hpp">
+      <Filter>Practica5</Filter>
+    </ClInclude>
+    <ClInclude Include="Practica5\SistemaSolidoRigido.h">
+      <Filter>Practica5</Filter>
+    </ClInclude>
+    <ClInclude Include="Practica5\SolidoRigido.h">
+      <Filter>Practica5</Filter>
+    </ClInclude>
+    <ClInclude Include="Practica5\TorbellinoSR.h">
+      <Filter>Practica5</Filter>
+    </ClInclude>
+    <ClInclude Include="Practica5\VientoSR.h">
+      <Filter>Practica5</Filter>
+    </ClInclude>
+    <ClInclude Include="Particle.h">
+      <Filter>Particles</Filter>
+    </ClInclude>
+    <ClInclude Include="Proyectile.h">
+      <Filter>Particles</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">
@@ -218,6 +272,9 @@
     </Filter>
     <Filter Include="ForceSystem\Spring">
       <UniqueIdentifier>{f5f41f7a-cedb-4d2f-891a-52ebd66de0db}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Practica5">
+      <UniqueIdentifier>{4ec5b760-274f-4984-8185-0038c48039ba}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

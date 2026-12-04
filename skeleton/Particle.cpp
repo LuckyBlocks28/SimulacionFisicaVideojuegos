@@ -6,16 +6,16 @@ Particle::Particle()
 	ogPos(0, 0, 0), vel(0, 0, 0), acc(0.0f, -9.8f, 0.0f),
 	summatoryForce(0.0f, 0.0f, 0.0f), damping(0.99f), real_Mass(1.0f),
 	active(false), firstMove(true), remainingLife(0.0f),
-	renderItem(nullptr), m_type(TYPE::STATIC)
+	renderItem(nullptr), m_type(TYPE::STATIC),m_integrer(INTEGRER::EULER_SEMI)
 {
 }
 
-Particle::Particle(Vector3D<float> p, Vector3D<float> v, float size, float mass, TYPE type, Vector4 color)
+Particle::Particle(Vector3D<float> p, Vector3D<float> v, float size, float mass, TYPE type,INTEGRER intg, Vector4 color)
 	: pose(physx::PxTransform(p)), antPos(physx::PxTransform(p)),
 	ogPos(p), vel(v), acc(0.0f, -9.8f, 0.0f),
 	summatoryForce(0.0f, 0.0f, 0.0f), damping(0.99f), real_Mass(mass),
 	active(true), firstMove(true), renderItem(nullptr),
-	m_type(type), remainingLife(5.0f)
+	m_type(type), remainingLife(5.0f),m_integrer(intg)
 {
 	physx::PxShape* shape = CreateShape(physx::PxSphereGeometry(size));
 	renderItem = new RenderItem(shape, &pose, color);
@@ -46,9 +46,8 @@ void Particle::integrateVerlet(float t)
 	if (firstMove) {
 		integrateEuler(t);
 	}
-
 	else {
-
+		firstMove = false;
 		const physx::PxTransform aux = pose;
 		pose.p = (pose.p * 2.0f) - antPos.p + (acc * t * t);
 		antPos = aux;
@@ -88,7 +87,22 @@ void Particle::update(float dt)
 			deactivate();
 			return;
 		}
-		integrateEulerSemi(dt);
+
+		switch (m_integrer) {
+		case INTEGRER::EULER:
+			integrateEuler(dt);
+				break;
+		case INTEGRER::EULER_SEMI:
+			integrateEulerSemi(dt);
+			break;
+		case INTEGRER::VERLET:
+			integrateVerlet(dt);
+			break;
+		default:
+			integrateEulerSemi(dt);
+			break;
+		}
+		
 	}
 
 	// Resetear fuerzas acumuladas para el siguiente frame

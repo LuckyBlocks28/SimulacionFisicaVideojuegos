@@ -64,9 +64,9 @@ void ParticleSystem::addParticle(Particle* particle)
 	}
 }
 
-Particle* ParticleSystem::addParticle(Vector3D<float> pos, Vector3D<float> vel, Particle::TYPE typeP, float mass, float size, float lifeTime,Vector4 color)
+Particle* ParticleSystem::addParticle(Vector3D<float> pos, Vector3D<float> vel, Particle::TYPE typeP, Particle::INTEGRER intg, float mass, float size, float lifeTime,Vector4 color)
 {
-	Particle* p = new Particle(pos, vel, size, mass, typeP, color);
+	Particle* p = new Particle(pos, vel, size, mass, typeP, intg, color);
 	p->setAcceleration(m_gravity);
 	p->setLifeTime(lifeTime);
 	m_particles.push_back(p);

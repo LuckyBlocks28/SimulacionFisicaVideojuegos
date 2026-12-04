@@ -38,7 +38,7 @@ protected:
 	/// <param name="mean"> Media</param>
 	/// <param name="stdDeviation"> Desviación típica</param>
 	/// <returns></returns>
-	float normalRandom(float min, float max, float mean, float stdDeviation);
+	float normalRandom(float value, float mean, float stdDeviation);
 
 	/// <summary>
 	/// Dar un numero aleatorio en función de la distribución del emissor

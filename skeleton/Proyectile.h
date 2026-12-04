@@ -4,7 +4,7 @@ class Proyectile :
     public Particle
 {
 public:
-    explicit Proyectile(Vector3D<float> p, Vector3D<float> v, float size, float mass, Vector4 color = Vector4(1.0f, 0.0f, 0.0f, 1.0f));
+    explicit Proyectile(Vector3D<float> p, Vector3D<float> v, float size, float mass,TYPE t,INTEGRER intg, Vector4 color = Vector4(1.0f, 0.0f, 0.0f, 1.0f));
     virtual ~Proyectile() = default;
     //Método para caluclar la masa simulada
     float calculateSimulatedMass(); 

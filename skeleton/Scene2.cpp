@@ -37,13 +37,13 @@ void Scene2::keyPress(unsigned char key, const physx::PxTransform& camera)
 		}
 	}
 	else if (key == 'e' || key == 'E') {
-		m_proyectiles.push_back(new Proyectile(camPos, shootDir * 100.f, 5.0f, masaPistola, Vector4(0.0, 1.0, 0.0, 1.0)));
+		m_proyectiles.push_back(new Proyectile(camPos, shootDir * 100.f, 5.0f, masaPistola,Particle::TYPE::MOVING, Particle::INTEGRER::EULER_SEMI, Vector4(0.0, 1.0, 0.0, 1.0)));
 	}
 	else if (key == 'q' || key == 'Q') {
-		m_proyectiles.push_back(new Proyectile(camPos, shootDir * 200.f, 5.0f, masaTanque, Vector4(0.0, 0.0, 1.0, 1.0)));
+		m_proyectiles.push_back(new Proyectile(camPos, shootDir * 200.f, 5.0f, masaTanque, Particle::TYPE::MOVING, Particle::INTEGRER::EULER_SEMI, Vector4(0.0, 0.0, 1.0, 1.0)));
 	}
 	else if (key == 't' || key == 'T') {
-		m_proyectiles.push_back(new Proyectile(camPos, shootDir * 150.f, 5.0f, masaCanon,Vector4(1.0,0.0,0.0,1.0)));
+		m_proyectiles.push_back(new Proyectile(camPos, shootDir * 150.f, 5.0f, masaCanon, Particle::TYPE::MOVING,Particle::INTEGRER::EULER_SEMI, Vector4(1.0,0.0,0.0,1.0)));
 	}
 }
 

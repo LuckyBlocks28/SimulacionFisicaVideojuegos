@@ -16,6 +16,15 @@ public:
 		WITHOUT_GRAVITY,
 		WITHOUT_FORCE
 	};
+	// Tipo de integrador a usar
+	// - EULER: integrador de tipo euler
+	// - EULER_SEMI: integrador de tipo euler semi explícito
+	// - VERLET: integrador de tipo verlet
+	enum INTEGRER {
+		EULER,
+		EULER_SEMI,
+		VERLET
+	};
 	Particle();
 
 	/// <summary>
@@ -27,7 +36,7 @@ public:
 	/// <param name="mass"> Masa de la partícula</param>
 	/// <param name="type"> Tipo de partícula</param>
 	/// <param name="color"> Color de la partícula</param>
-	Particle(Vector3D<float> p, Vector3D<float> v, float size, float mass,TYPE type, Vector4 color = Vector4(0.0, 1.0, 0.0, 1.0));
+	Particle(Vector3D<float> p, Vector3D<float> v, float size, float mass,TYPE type, INTEGRER intg, Vector4 color = Vector4(0.0, 1.0, 0.0, 1.0));
 
 	virtual ~Particle();
 	
@@ -50,6 +59,7 @@ public:
 	inline float getMass() const noexcept { return real_Mass; }
 	inline Emissor* getEmissor() const noexcept { return m_emissor; }
 	inline TYPE getType() const noexcept { return m_type; }
+	inline INTEGRER getIntegrer() const noexcept { return m_integrer; }
 
 	//------- Métodos transmutables de variables de la particula -------
 
@@ -62,6 +72,7 @@ public:
 	void setMass(float mass) noexcept { real_Mass = mass; };
 	inline void setEmissor(Emissor* e) noexcept { m_emissor = e; }
 	inline void setType(TYPE t) noexcept { m_type = t; }
+	inline void setIntegrer(INTEGRER i) noexcept { m_integrer = i; }
 	
 	//Métodos para añadir fuerza a la particula
 	inline void addForce(Vector3D<float> f) { summatoryForce += f; }
@@ -108,6 +119,8 @@ protected:
 
 	//Tipo de particula
 	TYPE m_type;
+	//Tipo de intergrador
+	INTEGRER m_integrer;
 	//Emissor del que sale la partícula
 	Emissor* m_emissor = nullptr;
 };

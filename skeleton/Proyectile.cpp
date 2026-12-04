@@ -1,7 +1,7 @@
 #include "Proyectile.h"
 
-Proyectile::Proyectile(Vector3D<float> p, Vector3D<float> v, float size, float mass, Vector4 color)
-	: Particle(p, v, size, mass, Particle::TYPE::MOVING, color), velR(v) // Orden correcto de size y mass
+Proyectile::Proyectile(Vector3D<float> p, Vector3D<float> v, float size, float mass,TYPE t, INTEGRER intg, Vector4 color)
+	: Particle(p,v,size,mass,t,intg,color), velR(v) // Orden correcto de size y mass
 {
 	//Calcular velocidades primero
 	vel = velR / velSFactor;

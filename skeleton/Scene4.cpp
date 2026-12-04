@@ -45,7 +45,7 @@ void Scene4::init()
 		forcePos,
 		forceVectorDir,
            new SphereGeometry(forcePos, forceDir, 10.0f),
-		1.0f, // Magnitud para provocar un desvío visible e inmediato
+		9.8f, // Magnitud para provocar un desvío visible e inmediato
 		true,
 		GravityForceEmissor::GravityType::Point
 	);
@@ -89,7 +89,7 @@ void Scene4::init()
 
 	//------ Generador de Torbellino -------------
 	pos = Vector3D<float>(0.0f, 0.0f, -50.0f);
-	freq = 500.0f;
+	freq = 100.0f;
 	Emissor* emissor3 = new Emissor(m_particleSystem,
 		pos,
 		dir,
@@ -111,11 +111,11 @@ void Scene4::init()
 	CilinderGeometry* typhoonVolume = new CilinderGeometry(
 		typhoonPos, 
 		typhoonDir, 
-		25.0f, 
+		10.0f,
 		50.0f, 
-		35.0f);
+		10.0f);
 
-	float K = 5.0f;   // Intensidad de giro del torbellino
+	float K = 10.0f;   // Intensidad de giro del torbellino
 	float k1 = 2.0f;  // Rozamiento lineal aerodinámico
 	float k2 = 0.0f;  // Flujo laminar
 

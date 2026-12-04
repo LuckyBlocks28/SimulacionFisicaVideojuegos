@@ -12,7 +12,8 @@ void Scene6::init()
 		Vector3D<float>(0.0f, 0.0f, 0.0f),
 		1.0f,
 		initialMass,
-		Particle::TYPE::MOVING
+		Particle::TYPE::MOVING,
+		Particle::INTEGRER::EULER_SEMI
 	);
 	m_floatingBox->setLifeTime(99999.0f);
 	// Subimos el damping de la partícula a 0.99f para que el frenado lo controle LiquidDragForceEmissor

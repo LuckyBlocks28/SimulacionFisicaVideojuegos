@@ -4,8 +4,8 @@
 void Scene5::init()
 {
 	//Particulas "atadas" con un muelle
-	Particle* p1 = new Particle(Vector3D<float>(50.0f, 0.0f, 0.0f), Vector3D<float>(0.0f, 0.0f, 0.0f), 5.0f, 10.0f, Particle::TYPE::WITHOUT_GRAVITY);
-	Particle* p2 = new Particle(Vector3D<float>(0.0f, 0.0f, 0.0f), Vector3D<float>(0.0f, 0.0f, 0.0f), 5.0f, 5.0f, Particle::TYPE::WITHOUT_GRAVITY);
+	Particle* p1 = new Particle(Vector3D<float>(50.0f, 0.0f, 0.0f), Vector3D<float>(0.0f, 0.0f, 0.0f), 5.0f, 10.0f, Particle::TYPE::WITHOUT_GRAVITY,Particle::INTEGRER::EULER_SEMI);
+	Particle* p2 = new Particle(Vector3D<float>(0.0f, 0.0f, 0.0f), Vector3D<float>(0.0f, 0.0f, 0.0f), 5.0f, 5.0f, Particle::TYPE::WITHOUT_GRAVITY, Particle::INTEGRER::EULER_SEMI);
 
 	// Evitar que mueran a los 5 segundos (valor por defecto en tu constructor)
 	p1->setLifeTime(99999.0f);
@@ -15,7 +15,7 @@ void Scene5::init()
 	m_particles.push_back(p2);
 
 	//Particula anclada a un cubo
-	Particle* p3 = new Particle(Vector3D<float>(10.0f, 20.0f, 0.0f), Vector3D<float>(0.0f, 0.0f, 0.0f), 3.0f, 5.0f, Particle::TYPE::MOVING);
+	Particle* p3 = new Particle(Vector3D<float>(10.0f, 20.0f, 0.0f), Vector3D<float>(0.0f, 0.0f, 0.0f), 3.0f, 5.0f, Particle::TYPE::MOVING, Particle::INTEGRER::EULER_SEMI);
 	p3->setLifeTime(99999.0f);
 	p3->setDamping(0.95f);
 	m_particles.push_back(p3);
@@ -38,6 +38,7 @@ void Scene5::init()
 		m_plungerRadius,
 		2.0f,
 		Particle::TYPE::WITHOUT_GRAVITY,
+		Particle::INTEGRER::EULER_SEMI,
 		Vector4(0.95f, 0.6f, 0.1f, 1.0f)
 	);
 	m_plungerHead->setLifeTime(99999.0f);
@@ -51,6 +52,7 @@ void Scene5::init()
 		m_ballRadius,
 		1.0f,
 		Particle::TYPE::WITHOUT_GRAVITY,
+		Particle::INTEGRER::EULER_SEMI,
 		Vector4(0.2f, 0.7f, 1.0f, 1.0f)
 	);
 	m_pinballBall->setLifeTime(99999.0f);

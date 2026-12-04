@@ -2,8 +2,8 @@
 
 void Scene1::init()
 {
-	prueba = new Particle(Vector3D<float>(0.0f,50.0f,0.0f), Vector3D<float>(0.0f, 0.0f, 40.0f), 5.0f,1.0f, Particle::TYPE::MOVING);
-	prueba1 = new Particle(Vector3D<float>(0.0f,50.0f,30.0f), Vector3D<float>(0.0f, 0.0f, 40.0f), 5.0f,50.0f, Particle::TYPE::STATIC, Vector4(1.0f,0.0f,0.0f,1.0f));
+	prueba = new Particle(Vector3D<float>(0.0f,50.0f,0.0f), Vector3D<float>(0.0f, 0.0f, 40.0f), 5.0f,1.0f, Particle::TYPE::MOVING,Particle::INTEGRER::EULER_SEMI);
+	prueba1 = new Particle(Vector3D<float>(0.0f,50.0f,30.0f), Vector3D<float>(0.0f, 0.0f, 40.0f), 5.0f,50.0f, Particle::TYPE::STATIC, Particle::INTEGRER::EULER_SEMI, Vector4(1.0f,0.0f,0.0f,1.0f));
 
 }
 

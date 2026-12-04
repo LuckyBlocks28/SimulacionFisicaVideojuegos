@@ -67,7 +67,7 @@ public:
 	/// <param name="lifeTime">tiempo de vida</param>
 	/// <param name="color">Color</param>
 	/// <returns></returns>
-	Particle* addParticle(Vector3D<float> pos, Vector3D<float> vel, Particle::TYPE typeP, float mass, float size = 0.5f, float lifeTime = 4.0f, 
+	Particle* addParticle(Vector3D<float> pos, Vector3D<float> vel, Particle::TYPE typeP,Particle::INTEGRER intg, float mass, float size = 0.5f, float lifeTime = 4.0f, 
 		Vector4 color = Vector4(1.0f, 1.0f, 1.0f, 1.0f));
 
 
@@ -80,6 +80,7 @@ public:
 	inline const std::vector<Particle*>& getParticles() const noexcept { return m_particles; }
 	inline size_t getParticleCount() const noexcept { return m_particles.size(); }
 	inline Particle::TYPE getParticleType() const noexcept { return m_type; }
+	inline Particle::INTEGRER getParticleIntegrer() const noexcept { return m_integrer; }
 
 	// ---------- Métodos mutables ----------
 	inline void setGravity(const Vector3D<float>& gravity) noexcept { m_gravity = gravity; }
@@ -116,5 +117,6 @@ private:
 	void clearDeadParticles();
 	//Tipo de particula del sistema
 	Particle::TYPE m_type;
+	Particle::INTEGRER m_integrer;
 };
 

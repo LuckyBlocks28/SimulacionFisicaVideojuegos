@@ -88,7 +88,8 @@ void Scene4::init()
 	m_ForceSystem->addForceEmmiter(airEmissor);
 
 	//------ Generador de Torbellino -------------
-	pos = Vector3D<float>(0.0f, 0.0f, -50.0f);
+	pos = Vector3D<float>(0.0f, 0.0f, -100.0f);
+	minBounds = Vector3D<float>(- 200.0f, -5.0f, -200.0f);
 	freq = 100.0f;
 	Emissor* emissor3 = new Emissor(m_particleSystem,
 		pos,
@@ -104,28 +105,28 @@ void Scene4::init()
 		true,
 		Emissor::DENSITYFUNTION::UNIFORM
 	);
+	m_particleSystem->setBounds(minBounds, maxBounds);
 	m_particleSystem->addEmissor(emissor3);
 	
-	Vector3D<float> typhoonPos(0.0f, 0.0f, -50.0f);
 	Vector3D<float> typhoonDir(0.0f, 1.0f, 0.0f);
 	CilinderGeometry* typhoonVolume = new CilinderGeometry(
-		typhoonPos, 
-		typhoonDir, 
-		10.0f,
-		50.0f, 
-		10.0f);
+		pos,
+		typhoonDir,
+		16.0f,
+		55.0f,
+		16.0f);
 
-	float K = 10.0f;   // Intensidad de giro del torbellino
-	float k1 = 2.0f;  // Rozamiento lineal aerodinámico
+	float K = 1.2f;   // Intensidad de giro del torbellino
+	float k1 = 2.5f;  // Rozamiento lineal aerodinámico
 	float k2 = 0.0f;  // Flujo laminar
 
 	TyphoonForceEmissor* typhoon = new TyphoonForceEmissor(
-		typhoonPos,
+		pos,
 		typhoonDir,
 		typhoonVolume,
-		0.6f, // K moderado para que giren sin salir disparadas arriba
-		0.8f, // k1
-		0.0f, // k2
+		K, // K moderado para que giren sin salir disparadas arriba
+		k1, // k1
+		k2, // k2
 		true
 	);
 	m_ForceSystem->addForceEmmiter(typhoon);

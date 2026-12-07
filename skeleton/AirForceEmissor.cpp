@@ -16,7 +16,7 @@ void AirForceEmissor::addForce(Particle* p)
 
 	if (m_geom->inArea(p))
 	{
-		// LLAMADA POLIMÓRFICA: Obtener el viento según la posición (Torbellino u otro campo)
+		// Obtener el viento según la posición (Torbellino u otro campo)
 		Vector3D<float> currentWindVel = getWindVelocityAt(p->getPos());
 
 		// Velocidad relativa

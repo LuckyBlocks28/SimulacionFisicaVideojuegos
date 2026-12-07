@@ -63,7 +63,12 @@ public:
 
 	//------- Métodos transmutables de variables de la particula -------
 
-	inline void setPosition(Vector3D<float> p) noexcept { ogPos = p; pose = physx::PxTransform(p); };
+	inline void setPosition(Vector3D<float> p) noexcept {
+		ogPos = p;
+		pose = physx::PxTransform(p);
+		antPos = physx::PxTransform(p); // Sincronizar posición anterior
+		firstMove = true; // Reiniciar primer paso de Verlet };
+	}
 	inline void setVelocity(Vector3D<float> v) noexcept { vel = v; };
 	inline void setLifeTime(float lifetime) noexcept { remainingLife = lifetime; };
 	inline void setAcceleration(Vector3D<float> a) noexcept { acc = a; };
@@ -89,6 +94,9 @@ public:
 	void deactivate();
 
 protected:
+
+	Vector3D<float> computeEffectiveAcceleration() const;
+
 	//Velocidad de la partícula
 	Vector3D<float> vel;
 	//Aceleración de la particula

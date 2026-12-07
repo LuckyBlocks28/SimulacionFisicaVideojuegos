@@ -42,17 +42,32 @@ void Particle::integrateEuler(float t)
 
 void Particle::integrateVerlet(float t)
 {
+	if (m_type == TYPE::STATIC || t <= 0.0f) return;
+
+	Vector3D<float> effectiveAcc = computeEffectiveAcceleration();
 
 	if (firstMove) {
-		integrateEuler(t);
+		// Guardamos x(0) en antPos antes de mover la partícula
+		antPos = pose;
+
+		// Primer paso usando cinemática (Taylor de 2º orden): x(1) = x(0) + v*dt + 0.5*a*dt^2
+		pose.p += (vel * t) + (effectiveAcc * 0.5f * t * t);
+
+		// Actualizamos velocidad por si otro sistema consulta getVel()
+		vel += effectiveAcc * t;
+		firstMove = false;
 	}
 	else {
-		firstMove = false;
-		const physx::PxTransform aux = pose;
-		pose.p = (pose.p * 2.0f) - antPos.p + (acc * t * t);
-		antPos = aux;
-	}
+		physx::PxVec3 currentPos = pose.p;
 
+		// Fórmula de Verlet: x(t + dt) = 2*x(t) - x(t - dt) + (F/m) * dt^2
+		pose.p = (currentPos * 2.0f) - antPos.p + (effectiveAcc * t * t);
+
+		antPos.p = currentPos;
+
+		// Estimación de velocidad actual (útil para colisiones o getVel())
+		vel = (pose.p - antPos.p) / t;
+	}
 }
 
 
@@ -111,6 +126,8 @@ void Particle::update(float dt)
 void Particle::setOriginalPosition()
 {
 	pose.p = physx::PxVec3(ogPos);
+	antPos.p = physx::PxVec3(ogPos);
+	firstMove = true;
 
 }
 
@@ -137,4 +154,21 @@ void Particle::deactivate()
 		renderItem = nullptr;
 
 	}
+}
+Vector3D<float> Particle::computeEffectiveAcceleration() const
+{
+	Vector3D<float> effectiveAcc(0.0f, 0.0f, 0.0f);
+
+	// MOVING y WITHOUT_GRAVITY reciben fuerzas externas (F / m)
+	if (m_type == TYPE::MOVING || m_type == TYPE::WITHOUT_GRAVITY) {
+		float invMass = (real_Mass > 0.0001f) ? (1.0f / real_Mass) : 0.0f;
+		effectiveAcc += (summatoryForce * invMass);
+	}
+
+	// MOVING y WITHOUT_FORCE reciben gravedad
+	if (m_type == TYPE::MOVING || m_type == TYPE::WITHOUT_FORCE) {
+		effectiveAcc += acc;
+	}
+
+	return effectiveAcc;
 }

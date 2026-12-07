@@ -43,27 +43,27 @@ public:
 		return *this;
 	}
 	
-	inline Vector3D operator+(const Vector3D& v) {
+	inline Vector3D operator+(const Vector3D& v) const {
 		return Vector3D(_x + v._x, _y + v._y, _z + v._z);
 	}
 
-	inline Vector3D operator-(const Vector3D& v) {
+	inline Vector3D operator-(const Vector3D& v) const{
 		return Vector3D(_x - v._x, _y - v._y, _z - v._z);
 	}
 
-	inline Vector3D operator*(float d) {
+	inline Vector3D operator*(T d) const {
 		return Vector3D(_x * d, _y * d, _z * d);
 	}
 
-	inline Vector3D operator*(const Vector3D& v) {
+	inline Vector3D operator*(Vector3D& v) const{
 		return Vector3D(_x * v._x, _y * v._y, _z * v._z);
 	}
 
-	inline Vector3D operator/(float d) const {
+	inline Vector3D operator/(T d) const{
 		return Vector3D(_x / d, _y / d, _z / d);
 	}
 
-	inline Vector3D operator/(const Vector3D& v) const {
+	inline Vector3D operator/(const Vector3D& v) const{
 		return Vector3D(_x / v._x, _y / v._y, _z / v._z);
 	}
 

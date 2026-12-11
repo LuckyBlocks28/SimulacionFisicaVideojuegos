@@ -12,6 +12,7 @@ SistemaSolidoRigido::SistemaSolidoRigido(PxPhysics* physics, PxScene* scene) : _
 
 	_gravedadActiva = false;
 	_vientoActivo = false;
+	_torbellinoActivo = false;
 
 	_origen = Vector3(0.0f, 20.0f, 0.0f);
 	_velocidadMedia = Vector3(0.0f, 0.0f, 0.0f);
@@ -50,8 +51,12 @@ void SistemaSolidoRigido::update(float t)
 void SistemaSolidoRigido::agregar(SolidoRigido* solido)
 {
 	_solidos.push_back(solido);
-	if (_gravedadActiva) _registro.addRegistry(&_gravedad, solido);
-	if (_vientoActivo) _registro.addRegistry(&_viento, solido);
+	if (_gravedadActiva) 
+		_registro.addRegistry(&_gravedad, solido);
+	if (_vientoActivo) 
+		_registro.addRegistry(&_viento, solido);
+	if (_torbellinoActivo) 
+		_registro.addRegistry(&_torbellino, solido);
 }
 
 void SistemaSolidoRigido::activarGeneracion(bool activa)
@@ -73,6 +78,13 @@ void SistemaSolidoRigido::activarViento(bool activa, Vector3 vel)
 {
 	_vientoActivo = activa;
 	_viento.setVelocidad(vel);
+}
+
+void SistemaSolidoRigido::activarTorbellino(bool activa, Vector3 centro, float intensidad)
+{
+	_torbellinoActivo = activa;
+	_torbellino.setCentro(centro);
+	_torbellino.setIntensidad(intensidad);
 }
 
 void SistemaSolidoRigido::generadorSR()

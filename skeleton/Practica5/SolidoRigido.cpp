@@ -31,5 +31,16 @@ Vector3 SolidoRigido::calcularInerciaCaja(float masa, Vector3 mitades)
 {
 	// TODO Actividad 2: usa la formula del cuboide solido del Anexo (a partir de las semi-medidas "mitades") para
 	// devolver el tensor de inercia (Ix,Iy,Iz). De momento devuelve un valor cualquiera para que compile.
-	return Vector3(1.0f, 1.0f, 1.0f);
+	float x2 = mitades.x * mitades.x;
+	float y2 = mitades.y * mitades.y;
+	float z2 = mitades.z * mitades.z;
+	
+	float factor = (1.0f / 3.0f) * masa;
+	
+	float Ixx = factor * (z2 + y2);
+	float Iyy = factor * (x2 + z2);
+	float Izz = factor * (x2 + y2);
+
+	return Vector3(Ixx, Iyy, Izz);
+	//return Vector3(1.0f, 1.0f, 1.0f);
 }

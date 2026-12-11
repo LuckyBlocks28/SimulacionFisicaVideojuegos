@@ -10,6 +10,9 @@ EscenaSolidosRigidos::EscenaSolidosRigidos()
 	_suelo = nullptr;
 	_bloqueado = nullptr;
 	_bloqueadoInerciaManual = nullptr;
+	_activateGravity = false;
+	_activateWind = false;
+	_activateTyphoon = false;
 }
 
 EscenaSolidosRigidos::~EscenaSolidosRigidos()
@@ -47,13 +50,25 @@ void EscenaSolidosRigidos::keyPress(unsigned char key)
 
 	case '1':
 		if (!_activa) break;
-			//_sistema->activarGravedad(true);
+		_activateGravity = !_activateGravity;
+		_sistema->activarGravedad(_activateGravity);
 		break;
-
+	case 'Q':
+		if (!_activa) break;
+		_activateWind = !_activateWind;
+		_sistema->activarViento(_activateWind);
+		break;
+	case 'E':
+		if (!_activa) break;
+		_activateTyphoon = !_activateTyphoon;
+		_sistema->activarTorbellino(_activateTyphoon);
+		break;
 
 	case '2':
 		if (!_activa) break;
 		_sistema->agregar(SistemaSolidoRigido::crearCajaDinamica(_physics, _scene, PxTransform(Vector3(0.0f, 20.0f, 0.0f)), Vector3(1.0f, 1.0f, 1.0f), 1.0f, Vector4(0.9f, 0.2f, 0.2f, 1.0f), 8.0f));
+		_sistema->agregar(SistemaSolidoRigido::crearCajaDinamica(_physics, _scene, PxTransform(Vector3(10.0f, 20.0f, 0.0f)), Vector3(1.0f, 1.0f, 1.0f), 1.0f, Vector4(0.9f, 0.2f, 0.2f, 1.0f), 8.0f));
+		break;
 		break;
 
 	case '3':
@@ -89,7 +104,7 @@ void EscenaSolidosRigidos::keyPress(unsigned char key)
 	case '8':
 		if (!_activa || !_bloqueado) break;
 		_bloqueado->aplicarParPuro(Vector3(0.0f, 300.0f, 0.0f));
-		if (_bloqueadoInerciaManual) _bloqueadoInerciaManual->aplicarParPuro(Vector3(0.0f, 300.0f, 0.0f));
+		if (_bloqueadoInerciaManual) _bloqueadoInerciaManual->aplicarParPuro(Vector3(0.0f, 0.0f, 0.0f));
 		break;
 
 	case '9':

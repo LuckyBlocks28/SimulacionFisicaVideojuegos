@@ -39,6 +39,7 @@ public:
     // Devuelve un puntero a la escena actual (no toma propiedad).
     [[nodiscard]] Scene* getCurrentScene() const { return m_currentScene.get(); }
 
+
 private:
     SceneManager() = default;
 
@@ -52,4 +53,6 @@ private:
 
     // Aplica el cambio pendiente (limpia la escena actual y crea la nueva).
     void applyPendingSceneChange();
+
+    bool m_sceneRigids{ false };
 };

@@ -69,7 +69,7 @@ void Scene4::init()
 	);
 	m_particleSystem->addEmissor(emissor2);
 	// Área de viento centrada en Y = 10.0
-	Vector3D<float> windAreaPos(0.0f, 10.0f, 50.0f);
+	Vector3D<float> windAreaPos(0.0f, 30.0f, 50.0f);
 	Vector3D<float> windAreaDir(1.0f, 0.0f, .0f);
 	BoxGeometry* windVolume = new BoxGeometry(windAreaPos, 
 		windAreaDir, 
@@ -81,8 +81,8 @@ void Scene4::init()
 		windAreaDir, 
 		windVolume,
 		Vector3D<float>(40.0f, 0.0f, 0.0f), // Viento hacia +X
-		1.5f, 
-		0.0f, 
+		2.0f, 
+		0.5f, 
 		true
 	);
 	m_ForceSystem->addForceEmmiter(airEmissor);

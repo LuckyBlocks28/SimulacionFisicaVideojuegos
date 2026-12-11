@@ -47,16 +47,26 @@ void SceneManager::update(double dt) {
 // permite centralizar atajos globales si se desea en el futuro.
 void SceneManager::keyPress(unsigned char key, const physx::PxTransform& cameraTransform) {
     // Teclas globales de navegación entre prácticas
-    if (key == 'V') {
-        changeScene("EscenaVacia");
-        return; // Consumimos el evento para que no interfiera con la escena
+    if (key == 'Y' || key == 'U') {
+        m_sceneRigids = !m_sceneRigids;
+        if (m_sceneRigids) {
+            changeScene("EscenaVacia");
+        }
     }
-    else if (key >= '0' && key <= '9') {
-        std::string scene = "Escena";
-        scene += key;
-        changeScene(scene);
-        return;
+    if (!m_sceneRigids) {
+        if (key == 'V') {
+            changeScene("EscenaVacia");
+            return; // Consumimos el evento para que no interfiera con la escena
+        }
+        else if (key >= '0' && key <= '9') {
+            std::string scene = "Escena";
+            scene += key;
+            changeScene(scene);
+            return;
+        }
     }
+
+    
 
     // Si no es una tecla de navegación global, se la pasamos a la escena activa
     if (m_currentScene != nullptr) {

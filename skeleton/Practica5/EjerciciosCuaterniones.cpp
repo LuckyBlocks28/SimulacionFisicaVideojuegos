@@ -24,6 +24,7 @@ void EjerciciosCuaterniones::cleanup()
 	limpiar();
 }
 
+
 void EjerciciosCuaterniones::limpiar()
 {
 	for (auto m : _marcadores) delete m;

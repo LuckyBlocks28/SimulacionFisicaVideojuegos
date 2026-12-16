@@ -12,6 +12,7 @@ extern void initPhysics(bool interactive);
 extern void stepPhysics(bool interactive, double t);	
 extern void cleanupPhysics(bool interactive);
 extern void keyPress(unsigned char key, const PxTransform& camera);
+extern void keyRelease(unsigned char key);
 extern PxPhysics* gPhysics;
 extern PxMaterial* gMaterial;
 
@@ -60,7 +61,25 @@ void keyboardCallback(unsigned char key, int x, int y)
 	if(!sCamera->handleKey(key, x, y))
 		keyPress(key, sCamera->getTransform());
 }
+void keyboardUpCallback(unsigned char key, int x, int y)
+{
+	PX_UNUSED(x);
+	PX_UNUSED(y);
+	keyRelease(key);
+}
+void specialCallback(int key, int x, int y)
+{
+	if (key == GLUT_KEY_LEFT)  keyPress(1, sCamera->getTransform());
+	if (key == GLUT_KEY_RIGHT) keyPress(2, sCamera->getTransform());
+}
 
+void specialUpCallback(int key, int x, int y)
+{
+	PX_UNUSED(x);
+	PX_UNUSED(y);
+	if (key == GLUT_KEY_LEFT)  keyRelease(1);
+	if (key == GLUT_KEY_RIGHT) keyRelease(2);
+}
 void mouseCallback(int button, int state, int x, int y)
 {
 	sCamera->handleMouse(button, state, x, y);
@@ -145,6 +164,9 @@ void renderLoop()
 	glutIdleFunc(idleCallback);
 	glutDisplayFunc(renderCallback);
 	glutKeyboardFunc(keyboardCallback);
+	glutKeyboardUpFunc(keyboardUpCallback);
+	glutSpecialFunc(specialCallback);
+	glutSpecialUpFunc(specialUpCallback); 
 	glutMouseFunc(mouseCallback);
 	glutMotionFunc(motionCallback);
 	motionCallback(0,0);

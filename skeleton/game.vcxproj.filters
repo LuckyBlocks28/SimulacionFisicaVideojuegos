@@ -113,6 +113,16 @@
     <ClCompile Include="Proyectile.cpp">
       <Filter>Particles</Filter>
     </ClCompile>
+    <ClCompile Include="MuellePinball.cpp">
+      <Filter>Pinball\EscenaJuego\Objetos</Filter>
+    </ClCompile>
+    <ClCompile Include="GestorPinball.cpp">
+      <Filter>Pinball\EscenaJuego</Filter>
+    </ClCompile>
+    <ClCompile Include="PinballScene.cpp">
+      <Filter>Pinball\EscenaJuego</Filter>
+    </ClCompile>
+    <ClCompile Include="FlippersPinball.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Render\Camera.h">
@@ -247,6 +257,25 @@
     <ClInclude Include="Proyectile.h">
       <Filter>Particles</Filter>
     </ClInclude>
+    <ClInclude Include="ObjetoPinball.h">
+      <Filter>Pinball\EscenaJuego\Objetos</Filter>
+    </ClInclude>
+    <ClInclude Include="PelotaPinball.h">
+      <Filter>Pinball\EscenaJuego\Objetos</Filter>
+    </ClInclude>
+    <ClInclude Include="MuellePinball.h">
+      <Filter>Pinball\EscenaJuego\Objetos</Filter>
+    </ClInclude>
+    <ClInclude Include="GestorPinball.h">
+      <Filter>Pinball\EscenaJuego</Filter>
+    </ClInclude>
+    <ClInclude Include="PinballScene.h">
+      <Filter>Pinball\EscenaJuego</Filter>
+    </ClInclude>
+    <ClInclude Include="ObstaculoCajaPinball.h">
+      <Filter>Pinball\EscenaJuego\Objetos</Filter>
+    </ClInclude>
+    <ClInclude Include="FlippersPinball.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">
@@ -275,6 +304,15 @@
     </Filter>
     <Filter Include="Practica5">
       <UniqueIdentifier>{4ec5b760-274f-4984-8185-0038c48039ba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Pinball">
+      <UniqueIdentifier>{b179ce5a-0229-4d79-96bc-712667283f23}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Pinball\EscenaJuego">
+      <UniqueIdentifier>{8a3a5ad6-f57d-4246-9c10-da375f97d2d2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Pinball\EscenaJuego\Objetos">
+      <UniqueIdentifier>{89618838-932b-44ba-819e-bfa1432d096c}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

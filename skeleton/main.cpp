@@ -32,6 +32,8 @@
 #include "Practica5/EscenaSolidosRigidos.h"
 #include "Practica5/EjerciciosCuaterniones.h"
 #include "Practica5/EscenaJoints.h"
+#include "PinballScene.h"
+
 
 #include <foundation/PxSimpleTypes.h>
 #include <PxPhysicsVersion.h> // <- Macros for PhysX version checking
@@ -62,6 +64,8 @@ ContactReportCallback gContactReportCallback;
 EscenaSolidosRigidos gEscenaP5;
 EjerciciosCuaterniones gEjerciciosP5;
 EscenaJoints gEscenaJoints;
+
+PinballScene gPinballScene;
 
 // Global variables for physics timing. We use a fixed timestep for physics simulation, and accumulate time to determine when to step the physics simulation.
 double gPhysicsTimeAccumulator = 0.0;
@@ -109,11 +113,14 @@ void initPhysics(bool interactive)
 	
 	sceneDesc.filterShader = contactReportFilterShader;
 	sceneDesc.simulationEventCallback = &gContactReportCallback;
+	sceneDesc.flags |= PxSceneFlag::eENABLE_CCD;
 	gScene = gPhysics->createScene(sceneDesc);
 
 	gEscenaP5.init(gPhysics, gScene);
 	gEjerciciosP5.init(gPhysics, gScene);
 	gEscenaJoints.init(gPhysics, gScene);
+
+	gPinballScene.init(gPhysics, gScene);
 
 	// Registrar las prácticas/escenas del curso;
 	SceneManager::instance().registerScene<EmptyScene>("EscenaVacia");
@@ -151,6 +158,8 @@ void stepPhysics(bool interactive, double t)
 		gEscenaP5.update(static_cast<float>(gFixedTimestep));
 		gEscenaJoints.update(static_cast<float>(gFixedTimestep));
 
+		gPinballScene.update(static_cast<float>(gFixedTimestep));
+
 		// simulate() arranca la simulación de forma asíncrona en el hilo de físicas
 		gScene->simulate(static_cast<PxReal>(gFixedTimestep));
 
@@ -174,6 +183,8 @@ void cleanupPhysics(bool interactive)
 		gEscenaP5.cleanup();
 		gEscenaJoints.cleanup();
 		gEjerciciosP5.cleanup();
+
+		gPinballScene.cleanup();
 
 		gScene->release();
 		gScene = nullptr;
@@ -222,11 +233,18 @@ void keyPress(unsigned char key, const PxTransform& camera)
 	gEjerciciosP5.keyPress(key);
 	gEscenaJoints.keyPress(key);
 
+	gPinballScene.keyPress(key);
+
 	SceneManager::instance().keyPress(key, camera);
 }
-
+void keyRelease(unsigned char key)
+{
+	gPinballScene.keyRelease(key);
+}
 void onCollision(physx::PxActor* actor1, physx::PxActor* actor2)
 {
+	gPinballScene.onCollision(actor1, actor2);
+
 	PX_UNUSED(actor1);
 	PX_UNUSED(actor2);
 }

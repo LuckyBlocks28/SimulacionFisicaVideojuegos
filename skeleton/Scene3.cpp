@@ -34,6 +34,10 @@ void Scene3::init()
         true, // Activo desde el inicio
         Emissor::DENSITYFUNTION::UNIFORM //Tipo de distribución
     ); 
+    emissor1->setColorGradient(
+        Vector4(0.0f, 0.35f, 1.0f, 1.0f), // Azul eléctrico (nace)
+        Vector4(1.0f, 1.0f, 0.0f, 1.0f)   // Amarillo eléctrico (muere)
+    );
     m_particleSystem->addEmissor(emissor1);
 
     pos = Vector3D<float>(0.0f, 0.0f, -50.0f);
@@ -50,7 +54,12 @@ void Scene3::init()
         1.0f, //Desviación típica
         freq, // Frecuencia
         true, // Activo desde el inicio
+        
         Emissor::DENSITYFUNTION::UNIFORM //Tipo de distribución
+    );
+    emissor2->setColorGradient(
+        Vector4(1.0f, 0.2f, 0.6f, 1.0f), // Rosa intenso (nace)
+        Vector4(1.0f, 1.0f, 1.0f, 1.0f)  // Blanco (muere)
     );
     m_particleSystem->addEmissor(emissor2);
 
@@ -71,6 +80,10 @@ void Scene3::init()
         true, // Activo desde el inicio
         Emissor::DENSITYFUNTION::UNIFORM //Tipo de distribución
     );
+    emissor3->setColorGradient(
+        Vector4(1.0f, 1.0f, 0.0f, 1.0f), // Amarillo (nace)
+        Vector4(1.0f, 0.4f, 0.0f, 1.0f)  // Naranja (muere)
+    );
     emissor3->setKeepInside(true);
     m_particleSystem->addEmissor(emissor3);
 
@@ -89,6 +102,10 @@ void Scene3::init()
         freq, // Frecuencia
         true, // Activo desde el inicio
         Emissor::DENSITYFUNTION::UNIFORM //Tipo de distribución
+    );
+    emissor4->setColorGradient(
+        Vector4(1.0f, 0.0f, 0.0f, 1.0f), // Rojo intenso (nace)
+        Vector4(0.5f, 0.0f, 0.9f, 1.0f)  // Morado (muere)
     );
     emissor4->setKeepInside(true);
     m_particleSystem->addEmissor(emissor4);

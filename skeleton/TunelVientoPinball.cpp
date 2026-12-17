@@ -211,6 +211,11 @@ void TunelVientoPinball::inicializarTorbellinos()
 		true,
 		Emissor::DENSITYFUNTION::UNIFORM
 	);
+	emissorEntrada->setColorGradient(
+		Vector4(0.1f, 0.9f, 1.0f, 1.0f), // Color al nacer (cian)
+		Vector4(0.0f, 0.1f, 0.8f, 1.0f)  // Color al morir (azul oscuro)
+	);
+
 	_psEntrada->addEmissor(emissorEntrada);
 
 	Emissor* emissorSalida = new Emissor(
@@ -226,6 +231,11 @@ void TunelVientoPinball::inicializarTorbellinos()
 		freq,
 		true,
 		Emissor::DENSITYFUNTION::UNIFORM
+	);
+
+	emissorSalida->setColorGradient(
+		Vector4(1.0f, 1.0f, 0.2f, 1.0f), // Color al nacer (amarillo)
+		Vector4(0.1f, 0.9f, 0.2f, 1.0f)  // Color al morir (verde)
 	);
 	_psSalida->addEmissor(emissorSalida);
 

@@ -2,7 +2,7 @@
 #include "Particle.h"
 #include "Proyectile.h"
 #include "Emissor.h"
-
+#include <algorithm>
 #include <vector>
 
 class ParticleSystem

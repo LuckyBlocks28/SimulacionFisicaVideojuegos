@@ -1,6 +1,5 @@
 #include "ParticleSystem.h"
-#include <algorithm>
-#include "ForceSystem.h"
+
 
 ParticleSystem::ParticleSystem()
 	: m_gravity(0.0f, -9.8f, 0.0f), m_minBounds(-100.0f, -100.0f, -100.0f),
@@ -96,19 +95,34 @@ void ParticleSystem::update(double dt)
 	for (Particle* p : m_particles) {
 		if (!p || !p->isActive()) continue;
 
-		// 1. Actualizar integración física y restar tiempo de vida
+		// Actualizar integración física y restar tiempo de vida
 		p->update(dt);
 		if (!p->isActive()) continue;
 
-		// 2. Mantener dentro de la geometría de su propio emisor si está activo
+		// Mantener dentro de la geometría de su propio emisor si está activo
 		Emissor* owner = p->getEmissor();
-		if (owner && owner->isKeepingInside() && owner->getGeometry()) {
-			owner->getGeometry()->containParticle(p);
+		if (owner && owner->usesGradient()) {
+			float totalLife = owner->getLifeTime();
+			if (totalLife > 0.0001f) {
+				float t = 1.0f - (p->getLifeTime() / totalLife);
+				t = max(0.0f, min(1.0f, t));
+
+				Vector4 c0 = owner->getColor();
+				Vector4 c1 = owner->getEndColor();
+
+				Vector4 currentColor(
+					c0.x + (c1.x - c0.x) * t,
+					c0.y + (c1.y - c0.y) * t,
+					c0.z + (c1.z - c0.z) * t,
+					c0.w + (c1.w - c0.w) * t
+				);
+				p->setColor(currentColor);
+			}
 		}
 
-		// 3. Comprobar límites globales del sistema
-		if (isOutOfBounds(p->getPos())) {
-			p->deactivate();
+		// Mantener dentro de la geometría de su propio emisor si está activo
+		if (owner && owner->isKeepingInside() && owner->getGeometry()) {
+			owner->getGeometry()->containParticle(p);
 		}
 	}
 

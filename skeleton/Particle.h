@@ -60,6 +60,7 @@ public:
 	inline Emissor* getEmissor() const noexcept { return m_emissor; }
 	inline TYPE getType() const noexcept { return m_type; }
 	inline INTEGRER getIntegrer() const noexcept { return m_integrer; }
+	inline float getLifeTime() const noexcept { return remainingLife; }
 
 	//------- Métodos transmutables de variables de la particula -------
 
@@ -78,6 +79,11 @@ public:
 	inline void setEmissor(Emissor* e) noexcept { m_emissor = e; }
 	inline void setType(TYPE t) noexcept { m_type = t; }
 	inline void setIntegrer(INTEGRER i) noexcept { m_integrer = i; }
+	inline void setColor(const Vector4& color) noexcept {
+		if (renderItem) {
+			renderItem->color = color;
+		}
+	}
 	
 	//Métodos para añadir fuerza a la particula
 	inline void addForce(Vector3D<float> f) { summatoryForce += f; }

@@ -33,6 +33,10 @@ void Scene4::init()
 		true,
 		Emissor::DENSITYFUNTION::UNIFORM
 	);
+	emissor1->setColorGradient(
+		Vector4(1.0f, 0.9f, 0.2f, 1.0f), // Amarillo brillante (nace)
+		Vector4(0.9f, 0.2f, 0.1f, 1.0f)  // Rojo intenso (muere)
+	);
 	m_particleSystem->addEmissor(emissor1);
 
 	Vector3D<float> forcePos(0.0f, 15.0f, 0.0f);
@@ -66,6 +70,10 @@ void Scene4::init()
 		freq,
 		true,
 		Emissor::DENSITYFUNTION::UNIFORM
+	);
+	emissor2->setColorGradient(
+		Vector4(0.8f, 0.95f, 1.0f, 1.0f), // Blanco azulado (nace)
+		Vector4(0.1f, 0.4f, 1.0f, 1.0f)   // Azul eléctrico (muere)
 	);
 	m_particleSystem->addEmissor(emissor2);
 	// Área de viento centrada en Y = 10.0
@@ -104,6 +112,10 @@ void Scene4::init()
 		freq,
 		true,
 		Emissor::DENSITYFUNTION::UNIFORM
+	);
+	emissor3->setColorGradient(
+		Vector4(0.1f, 1.0f, 0.85f, 1.0f), // Cian neón (nace)
+		Vector4(0.45f, 0.1f, 0.9f, 1.0f)  // Violeta oscuro (muere)
 	);
 	m_particleSystem->setBounds(minBounds, maxBounds);
 	m_particleSystem->addEmissor(emissor3);
@@ -147,6 +159,10 @@ void Scene4::init()
 		freq,
 		true,
 		Emissor::DENSITYFUNTION::UNIFORM
+	);
+	emissor4->setColorGradient(
+		Vector4(1.0f, 1.0f, 1.0f, 1.0f), // Blanco incandescente (nace)
+		Vector4(1.0f, 0.35f, 0.0f, 1.0f) // Naranja fuego (muere)
 	);
 	m_particleSystem->addEmissor(emissor4);
 	pos = Vector3D<float>(0.0,0.0,100.0f);

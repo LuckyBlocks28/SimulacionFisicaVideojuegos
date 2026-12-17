@@ -82,6 +82,11 @@ public:
 	inline void setVel(float minVel, float maxVel) noexcept { m_minVel = minVel; m_maxVel = maxVel; }
 	inline void setFreq(float f) noexcept { m_freq = f; }
 	inline void setDensityFunction(DENSITYFUNTION densityFunc) noexcept { m_densityFunc = densityFunc; }
+	inline void setColorGradient(const Vector4& startColor, const Vector4& endColor) noexcept {
+		m_color = startColor;
+		m_endColor = endColor;
+		m_useGradient = true;
+	}
 
 	//--------- Métodos accesores de variables de emissor ---------
 
@@ -96,6 +101,8 @@ public:
 	inline float getLifeTime() const noexcept { return m_lifeTime; }
 	inline Vector4 getColor() const noexcept { return m_color; }
 	inline bool getActive() const noexcept { return m_active; }
+	inline bool usesGradient() const noexcept { return m_useGradient; }
+	inline Vector4 getEndColor() const noexcept { return m_endColor; }
 
 	//--------- Métodos acerca de le geometría ---------
 	
@@ -148,5 +155,8 @@ protected:
 	
 	//Refernecia al objeto tipo sistema de partículas
 	ParticleSystem* m_pS;  
+
+	Vector4 m_endColor;
+	bool m_useGradient = false;
 };
 

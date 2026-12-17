@@ -1,29 +1,17 @@
 #include "MuellePinball.h"
 
-MuellePinball::MuellePinball(
-	PxPhysics* physics,
-	PxScene* scene,
-	const PxTransform& poseInicial,
-	float recorridoMax,
-	float kMuelle,
-	float amortiguacion
-)
+MuellePinball::MuellePinball(PxPhysics* physics, PxScene* scene, const PxTransform& poseInicial, float recorridoMax,	float kMuelle, float amortiguacion,	int numEsferas)
 	: ObjetoPinball("muelle"),
-	_scene(scene),
-	_posReposo(poseInicial.p),
-	_recorridoMax(recorridoMax),
-	_kMuelle(kMuelle),
-	_amortiguacion(amortiguacion),
-	_cargando(false)
+	_scene(scene),	_posReposo(poseInicial.p),	_recorridoMax(recorridoMax), _kMuelle(kMuelle),	_amortiguacion(amortiguacion), _cargando(false), _numEsferas(numEsferas)
 {
 	// Dirección de disparo vertical hacia arriba (+Y)
 	_dirDisparo = PxVec3(0.0f, 1.0f, 0.0f);
 
-	// 1. Anclaje fijo en la posición de reposo
+	// Anclaje fijo en la posición de reposo
 	_anclaje = physics->createRigidStatic(poseInicial);
 	scene->addActor(*_anclaje);
 
-	// 2. Cabezal del muelle (caja horizontal que empuja la bola hacia arriba)
+	// Cabezal del muelle (caja horizontal que empuja la bola hacia arriba)
 	_solido = SistemaSolidoRigido::crearCajaDinamica(
 		physics, scene, poseInicial,
 		Vector3(1.0f, 0.6f, 0.8f), // Semiancho 1.0, semialto 0.6
@@ -44,10 +32,30 @@ MuellePinball::MuellePinball(
 	// Permite bajar hasta -recorridoMax y sobrepasar ligeramente (+1.2f) el reposo al disparar
 	_joint->setLimit(PxJointLinearLimitPair(physics->getTolerancesScale(), -_recorridoMax, 1.2f));
 	_joint->setPrismaticJointFlag(PxPrismaticJointFlag::eLIMIT_ENABLED, true);
+
+	_posBaseVisual = _posReposo - _dirDisparo * (_recorridoMax + 0.8f);
+
+	PxShape* esferaShape = CreateShape(PxSphereGeometry(0.28f));
+	for (int i = 0; i < _numEsferas; ++i) {
+		PxTransform* tf = new PxTransform(_posBaseVisual);
+		RenderItem* ri = new RenderItem(esferaShape, tf, Vector4(0.85f, 0.85f, 0.85f, 1.0f));
+		_transformsEsferas.push_back(tf);
+		_itemsEsferas.push_back(ri);
+	}
 }
 
 MuellePinball::~MuellePinball()
 {
+	for (RenderItem* ri : _itemsEsferas) {
+		if (ri) ri->release();
+	}
+	_itemsEsferas.clear();
+
+	for (PxTransform* tf : _transformsEsferas) {
+		delete tf;
+	}
+	_transformsEsferas.clear();
+
 	if (_joint) { _joint->release(); _joint = nullptr; }
 	if (_anclaje) { _anclaje->release(); _anclaje = nullptr; }
 }
@@ -102,6 +110,16 @@ void MuellePinball::update(float t)
 		// Cuanto más abajo lo llevaste (mayor |desplazamientoY|), mayor fuerza genera hacia +Y
 		float aceleracionY = (-_kMuelle * desplazamientoY) - (_amortiguacion * velocidadY);
 		d->addForce(_dirDisparo * aceleracionY, PxForceMode::eACCELERATION);
+	}
+
+	PxVec3 inicio = _posBaseVisual;
+	PxVec3 fin = posActual - _dirDisparo * 0.6f; // 0.6f = semialto de la caja del cabezal
+
+	for (int i = 0; i < _numEsferas; ++i) {
+		float alpha = static_cast<float>(i + 1) / static_cast<float>(_numEsferas + 1);
+		PxVec3 p = inicio + (fin - inicio) * alpha;
+		// p.x += (i % 2 == 0 ? 0.25f : -0.25f); // Descomenta si quieres efecto zigzag
+		_transformsEsferas[i]->p = p;
 	}
 }
 

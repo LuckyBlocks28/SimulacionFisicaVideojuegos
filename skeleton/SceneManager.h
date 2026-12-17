@@ -54,5 +54,5 @@ private:
     // Aplica el cambio pendiente (limpia la escena actual y crea la nueva).
     void applyPendingSceneChange();
 
-    bool m_sceneRigids{ false };
+    bool m_emptyScene{ false };
 };

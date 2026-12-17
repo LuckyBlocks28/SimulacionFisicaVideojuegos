@@ -47,18 +47,22 @@ double GetCounter()
 namespace
 {
 	Camera*	sCamera;
+	bool sCameraLocked = false;
+	PxVec3 sPrevEye;
+	PxVec3 sPrevDir;
 
 void motionCallback(int x, int y)
 {
-	sCamera->handleMotion(x, y);
+	if (!sCameraLocked)
+		sCamera->handleMotion(x, y);
 }
 
 void keyboardCallback(unsigned char key, int x, int y)
 {
-	if(key==27)
+	if (key == 27)
 		exit(0);
 
-	if(!sCamera->handleKey(key, x, y))
+	if (sCameraLocked || !sCamera->handleKey(key, x, y))
 		keyPress(key, sCamera->getTransform());
 }
 void keyboardUpCallback(unsigned char key, int x, int y)
@@ -82,7 +86,8 @@ void specialUpCallback(int key, int x, int y)
 }
 void mouseCallback(int button, int state, int x, int y)
 {
-	sCamera->handleMouse(button, state, x, y);
+	if (!sCameraLocked)
+		sCamera->handleMouse(button, state, x, y);
 }
 
 void idleCallback()
@@ -149,6 +154,7 @@ void renderCallback()
 void exitCallback(void)
 {
 	delete sCamera;
+	sCamera = nullptr;
 	cleanupPhysics(true);
 }
 }
@@ -206,4 +212,26 @@ PxShape* CreateShape(const PxGeometry& geo, const PxMaterial* mat)
 
 	PxShape* shape = gPhysics->createShape(geo, *mat);
 	return shape;
+}
+void SetCameraLocked(bool locked, const PxVec3& eye, const PxVec3& dir)
+{
+	if (!sCamera) return;
+
+	if (locked && !sCameraLocked)
+	{
+		// Guardamos dónde estaba la cámara antes de entrar al pinball
+		sPrevEye = sCamera->getEye();
+		sPrevDir = sCamera->getDir();
+
+		delete sCamera;
+		sCamera = new Camera(eye, dir);
+		sCameraLocked = true;
+	}
+	else if (!locked && sCameraLocked)
+	{
+		// Restauramos la cámara donde estaba y devolvemos el control
+		delete sCamera;
+		sCamera = new Camera(sPrevEye, sPrevDir);
+		sCameraLocked = false;
+	}
 }

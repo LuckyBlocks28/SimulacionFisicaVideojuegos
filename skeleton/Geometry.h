@@ -35,6 +35,9 @@ public:
 	inline Vector3D<float>& getPos() noexcept { return m_position; }
 	inline Vector3D<float>& getDir() noexcept { return m_direction; }
 
+	//Método para rotar la geometría total y de esa manera modificar la dirección de esta
+	void rotatePoint(Vector3D<float>& position, const Vector3D<float>& u, const Vector3D<float>& v, const Vector3D<float>& center);
+
 protected:
 	//Constante de 2*pi
     const float TWO_PI = 2.0f * std::numbers::pi_v<float>; 
@@ -49,8 +52,6 @@ protected:
 	//Offset en para trasladarlo el objeto
     Vector3D<float> offset = Vector3D<float>(0.0f, 0.0f, 0.0f);
 
-	//Método para rotar la geometría total y de esa manera modificar la dirección de esta
-	void rotatePoint(Vector3D<float>& position, const Vector3D<float>& u, const Vector3D<float>& v, const Vector3D<float>& center);
 };
 
 inline void Geometry::rotatePoint(Vector3D<float>& position, const Vector3D<float>& u, const Vector3D<float>& v, const Vector3D<float>& center) {

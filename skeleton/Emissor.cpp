@@ -59,9 +59,8 @@ bool Emissor::update(double t) {
             }
             Vector3D<float> vel = dir * speed;
 
-            Vector4 color = Vector4({ newFloat(0.0f, 1.0f), newFloat(0.0f, 1.0f), newFloat(0.0f, 1.0f), 1.0f });
 
-            Particle* p = m_pS->addParticle(pos, vel, m_pS->getParticleType(), m_pS->getParticleIntegrer(), 1.0f, m_size, m_lifeTime, color);
+            Particle* p = m_pS->addParticle(pos, vel, m_pS->getParticleType(), m_pS->getParticleIntegrer(), 1.0f, m_size, m_lifeTime, m_color);
             if (p != nullptr) {
                 p->setEmissor(this);
             }

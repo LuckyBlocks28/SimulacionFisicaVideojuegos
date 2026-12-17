@@ -265,6 +265,7 @@
     <ClCompile Include="AirForceEmissor.cpp" />
     <ClCompile Include="AnchoredSpringForceEmissor.cpp" />
     <ClCompile Include="BoxGeometry.cpp" />
+    <ClCompile Include="BumperPinball.cpp" />
     <ClCompile Include="BuoyancyForceEmissor.cpp" />
     <ClCompile Include="callbacks.cpp" />
     <ClCompile Include="CilinderGeometry.cpp" />
@@ -303,12 +304,14 @@
     <ClCompile Include="SceneManager.cpp" />
     <ClCompile Include="SphereGeometry.cpp" />
     <ClCompile Include="SpringForceEmissor.cpp" />
+    <ClCompile Include="TunelVientoPinball.cpp" />
     <ClCompile Include="TyphoonForceEmissor.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AirForceEmissor.h" />
     <ClInclude Include="AnchoredSpringForceEmissor.h" />
     <ClInclude Include="BoxGeometry.h" />
+    <ClInclude Include="BumperPinball.h" />
     <ClInclude Include="BuoyancyForceEmissor.h" />
     <ClInclude Include="callbacks.hpp" />
     <ClInclude Include="CilinderGeometry.h" />
@@ -355,6 +358,7 @@
     <ClInclude Include="SceneManager.h" />
     <ClInclude Include="SphereGeometry.h" />
     <ClInclude Include="SpringForceEmissor.h" />
+    <ClInclude Include="TunelVientoPinball.h" />
     <ClInclude Include="TyphoonForceEmissor.h" />
     <ClInclude Include="Vector3D.h" />
   </ItemGroup>

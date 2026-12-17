@@ -7,32 +7,32 @@ TyphoonForceEmissor::TyphoonForceEmissor(Vector3D<float> pos, Vector3D<float> di
 
 Vector3D<float> TyphoonForceEmissor::getWindVelocityAt(const Vector3D<float>& particlePos) const
 {
-	float dx = particlePos.getX() - m_position.getX();
-	float dy = particlePos.getY() - m_position.getY();
-	float dz = particlePos.getZ() - m_position.getZ();
+	// 1. Transformar la posición de la partícula al espacio LOCAL (donde el eje del tornado siempre es +Y)
+	Vector3D<float> localPos = particlePos;
+	if (m_geom) {
+		m_geom->rotatePoint(localPos, m_direction, Vector3D<float>(0.0f, 1.0f, 0.0f), m_position);
+	}
 
-	// 1. Radio objetivo: crece ligeramente con la altura para forma de embudo (de 3 a 12 unidades)
+	float dx = localPos.getX() - m_position.getX();
+	float dy = localPos.getY() - m_position.getY();
+	float dz = localPos.getZ() - m_position.getZ();
+
+	// 2. Tu lógica ORIGINAL exacta (en espacio local vertical +Y)
 	float targetRadius = 3.0f + (dy * 0.18f);
 	float currentRadius = std::sqrt(dx * dx + dz * dz);
 
-	// 2. Fuerza radial: si está fuera del radio objetivo, succiona hacia adentro;
-	// si está muy pegada al eje (ojo del huracán), empuja ligeramente hacia afuera.
 	float radialPull = 0.0f;
 	if (currentRadius > 0.001f) {
 		radialPull = (targetRadius - currentRadius) * 1.5f;
 	}
 
-	// Normalizamos dirección radial en XZ
 	float dirX = (currentRadius > 0.001f) ? (dx / currentRadius) : 0.0f;
 	float dirZ = (currentRadius > 0.001f) ? (dz / currentRadius) : 0.0f;
 
-	// 3. Velocidad tangencial (giro en sentido antihorario)
-	// Multiplicamos por un factor constante para que gire rápido incluso cerca del eje
 	float swirlSpeed = 25.0f;
 	float tangX = -dirZ * swirlSpeed;
 	float tangZ = dirX * swirlSpeed;
 
-	// 4. Ascenso moderado para que dé varias vueltas antes de llegar arriba
 	float upSpeed = max(0.0f, (50.0f - dy) * 0.35f);
 
 	Vector3D<float> whirlwindVel(
@@ -40,6 +40,11 @@ Vector3D<float> TyphoonForceEmissor::getWindVelocityAt(const Vector3D<float>& pa
 		upSpeed,
 		tangZ + (dirZ * radialPull)
 	);
+
+	// 3. Rotar el vector de velocidad desde +Y hasta la orientación real m_direction
+	if (m_geom) {
+		m_geom->rotatePoint(whirlwindVel, Vector3D<float>(0.0f, 1.0f, 0.0f), m_direction, Vector3D<float>(0.0f, 0.0f, 0.0f));
+	}
 
 	return whirlwindVel * m_K;
 }

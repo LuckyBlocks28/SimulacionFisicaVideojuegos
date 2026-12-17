@@ -122,7 +122,15 @@
     <ClCompile Include="PinballScene.cpp">
       <Filter>Pinball\EscenaJuego</Filter>
     </ClCompile>
-    <ClCompile Include="FlippersPinball.cpp" />
+    <ClCompile Include="BumperPinball.cpp">
+      <Filter>Pinball\EscenaJuego\Objetos</Filter>
+    </ClCompile>
+    <ClCompile Include="FlippersPinball.cpp">
+      <Filter>Pinball\EscenaJuego\Objetos</Filter>
+    </ClCompile>
+    <ClCompile Include="TunelVientoPinball.cpp">
+      <Filter>Pinball\EscenaJuego\Objetos</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Render\Camera.h">
@@ -275,7 +283,15 @@
     <ClInclude Include="ObstaculoCajaPinball.h">
       <Filter>Pinball\EscenaJuego\Objetos</Filter>
     </ClInclude>
-    <ClInclude Include="FlippersPinball.h" />
+    <ClInclude Include="BumperPinball.h">
+      <Filter>Pinball\EscenaJuego\Objetos</Filter>
+    </ClInclude>
+    <ClInclude Include="FlippersPinball.h">
+      <Filter>Pinball\EscenaJuego\Objetos</Filter>
+    </ClInclude>
+    <ClInclude Include="TunelVientoPinball.h">
+      <Filter>Pinball\EscenaJuego\Objetos</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">

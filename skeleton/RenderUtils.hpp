@@ -61,6 +61,7 @@ public:
 
 double GetLastTime();
 Camera* GetCamera();
+void SetCameraLocked(bool locked, const physx::PxVec3& eye = physx::PxVec3(0.0f), const physx::PxVec3& dir = physx::PxVec3(0.0f, 0.0f, -1.0f));
 
 physx::PxShape* CreateShape(const physx::PxGeometry& geo, const physx::PxMaterial* mat = nullptr);
 

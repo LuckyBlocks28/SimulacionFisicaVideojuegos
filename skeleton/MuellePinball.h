@@ -1,5 +1,6 @@
 #pragma once
 #include "ObjetoPinball.h"
+#include <vector>
 
 class MuellePinball : public ObjetoPinball {
 public:
@@ -9,7 +10,8 @@ public:
 		const PxTransform& poseInicial,
 		float recorridoMax = 6.0f,
 		float kMuelle = 140.0f,
-		float amortiguacion = 6.0f
+		float amortiguacion = 6.0f,
+		int numEsferas = 8
 	);
 	~MuellePinball() override;
 
@@ -33,4 +35,10 @@ private:
 
 	PxRigidDynamic* _pelotaAImpulsar = nullptr;
 	PxVec3 _velocidadPendiente = PxVec3(0.0f);
+
+	// --- Esferas visuales del muelle (sin física) ---
+	PxVec3 _posBaseVisual;
+	int _numEsferas;
+	std::vector<PxTransform*> _transformsEsferas;
+	std::vector<RenderItem*> _itemsEsferas;
 };

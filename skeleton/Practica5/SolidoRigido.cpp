@@ -11,8 +11,14 @@ SolidoRigido::SolidoRigido(PxRigidActor* actor, RenderItem* renderItem, const st
 
 SolidoRigido::~SolidoRigido()
 {
-	_renderItem->release();
-	_actor->release();
+	if (_renderItem != nullptr) {
+		_renderItem->release();
+		_renderItem = nullptr;
+	}
+	if (_actor != nullptr) {
+		_actor->release();
+		_actor = nullptr;
+	}
 }
 
 void SolidoRigido::aplicarParPuro(Vector3 par)

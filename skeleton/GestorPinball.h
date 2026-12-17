@@ -5,6 +5,8 @@
 #include "MuellePinball.h"
 #include "ObstaculoCajaPinball.h"
 #include "FlippersPinball.h"
+#include "BumperPinball.h"
+#include "TunelVientoPinball.h"
 
 class GestorPinball
 {

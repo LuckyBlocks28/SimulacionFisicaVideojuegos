@@ -5,6 +5,7 @@
 #include "ExplosionForceEmissor.h"
 #include <cmath>
 #include <random>
+#include <functional>
 
 class BumperPinball : public ObjetoPinball {
 public:
@@ -39,6 +40,8 @@ public:
 	// Utilidad estática para construir un cuaternión a mano en el eje Z
 	static PxQuat crearQuatRotacionZ(float anguloGrados);
 
+	void setOnHit(std::function<void()> cb) { _onHit = cb; }
+
 private:
 	FormaBumper _forma;
 	float _fuerzaRebote;
@@ -64,4 +67,6 @@ private:
 
 	void inicializarExplosion(const PxVec3& posicion);
 	void lanzarRafagaExplosion();
+
+	std::function<void()> _onHit = nullptr;
 };

@@ -25,6 +25,17 @@ void PinballScene::construirTablero()
 {
 	_gestor->limpiar();
 
+	_puntuacion = 0;
+	_gameOver = false;
+
+	_gestor->agregar(new ObstaculoCajaPinball(
+		_physics, _scene,
+		PxTransform(Vector3(-0.5f, 22.0f, -1.8f)),
+		Vector3(19.0f, 26.5f, 0.25f),
+		Vector4(0.06f, 0.05f, 0.12f, 1.0f),
+		"pared_trasera"
+	));
+
 	// =========================================================
 	// MUELLE Y PELOTA (Carril derecho en X = 16.0)
 	// =========================================================
@@ -140,51 +151,49 @@ void PinballScene::construirTablero()
 	// BUMPERS (con espacio extra para añadir más)
 	// =========================================================
 	// Trío de bumpers circulares en la zona alta
-	_gestor->agregar(new BumperPinball(
+	BumperPinball* b1 = new BumperPinball(
 		_physics, _scene,
 		PxVec3(-9.5f, 33.0f, 0.0f),
-		1.0f,
-		28.0f,
-		Vector4(0.95f, 0.2f, 0.8f, 1.0f)
-	));
+		1.0f, 28.0f, Vector4(0.95f, 0.2f, 0.8f, 1.0f)
+	);
+	b1->setOnHit([this]() { sumarPuntos(100); });
+	_gestor->agregar(b1);
 
-	_gestor->agregar(new BumperPinball(
+	BumperPinball* b2 = new BumperPinball(
 		_physics, _scene,
 		PxVec3(5.5f, 33.0f, 0.0f),
-		1.0f,
-		28.0f,
-		Vector4(0.95f, 0.2f, 0.8f, 1.0f)
-	));
+		1.0f, 28.0f, Vector4(0.95f, 0.2f, 0.8f, 1.0f)
+	);
+	b2->setOnHit([this]() { sumarPuntos(100); });
+	_gestor->agregar(b2);
 
-	_gestor->agregar(new BumperPinball(
+	BumperPinball* b3 = new BumperPinball(
 		_physics, _scene,
 		PxVec3(-2.0f, 27.0f, 0.0f),
-		1.0f,
-		28.0f,
-		Vector4(0.2f, 0.9f, 0.5f, 1.0f)
-	));
+		1.0f, 28.0f, Vector4(0.2f, 0.9f, 0.5f, 1.0f)
+	);
+	b3->setOnHit([this]() { sumarPuntos(100); });
+	_gestor->agregar(b3);
 
-	// Bumper rectangular inclinado en la zona media (cuaternión manual 30° en Z)
 	PxQuat rotBumperIzq = BumperPinball::crearQuatRotacionZ(20.0f);
-	_gestor->agregar(new BumperPinball(
+	BumperPinball* bRectIzq = new BumperPinball(
 		_physics, _scene,
 		PxVec3(-7.0f, 18.0f, 0.0f),
-		Vector3(2.0f, 0.45f, 1.0f), // Semiancho reducido de 3.2 a 2.0
-		rotBumperIzq,
-		25.0f,
-		Vector4(1.0f, 0.65f, 0.1f, 1.0f)
-	));
+		Vector3(2.0f, 0.45f, 1.0f),
+		rotBumperIzq, 25.0f, Vector4(1.0f, 0.65f, 0.1f, 1.0f)
+	);
+	bRectIzq->setOnHit([this]() { sumarPuntos(150); });
+	_gestor->agregar(bRectIzq);
 
-	// Bumper rectangular DERECHO (más corto e inclinado -20°)
 	PxQuat rotBumperDec = BumperPinball::crearQuatRotacionZ(-20.0f);
-	_gestor->agregar(new BumperPinball(
+	BumperPinball* bRectDer = new BumperPinball(
 		_physics, _scene,
 		PxVec3(3.0f, 18.0f, 0.0f),
-		Vector3(2.0f, 0.45f, 1.0f), // Semiancho reducido de 3.2 a 2.0
-		rotBumperDec,
-		25.0f,
-		Vector4(1.0f, 0.65f, 0.1f, 1.0f)
-	));
+		Vector3(2.0f, 0.45f, 1.0f),
+		rotBumperDec, 25.0f, Vector4(1.0f, 0.65f, 0.1f, 1.0f)
+	);
+	bRectDer->setOnHit([this]() { sumarPuntos(150); });
+	_gestor->agregar(bRectDer);
 
 	// =========================================================
 	// TUNEL DE VIENTO
@@ -199,31 +208,137 @@ void PinballScene::construirTablero()
 		Vector4(0.2f, 1.0f, 0.35f, 0.55f)  // Color salida (verde)
 	);
 	tunel->setPelota(pelota);
+	tunel->setOnEnter([this]() { sumarPuntos(250); });
 	_gestor->agregar(tunel);
 
 	// =========================================================
 	// SUELO INFERIOR DE RESCATE (O ZONA DE MUERTE)
 	// =========================================================
-	_gestor->agregar(new ObstaculoCajaPinball(
+	ObstaculoCajaPinball* sueloInferior = new ObstaculoCajaPinball(
 		_physics, _scene,
 		PxTransform(Vector3(-2.0f, -2.5f, 0.0f)),
 		Vector3(16.5f, 0.4f, 1.5f),
 		Vector4(0.25f, 0.25f, 0.25f, 1.0f),
 		"suelo_inferior"
-	));
+	);
+	sueloInferior->setOnPelotaPerdida([this]() {
+		quitarUnaVida();
+		if (_vidas <= 0) {
+			_gameOver = true; // Avisamos a main.cpp de que se acabaron las vidas
+		}
+		});
+
+	_gestor->agregar(sueloInferior);
+
+	delete m_ForceSystem;
+	m_ForceSystem = nullptr;
+	delete m_particleSystem;
+	m_particleSystem = nullptr;
+
+	// Gravedad en 0 para que dentro del tablero el chorro vaya totalmente recto en -X
+	Vector3D<float> gravity(0.0f, 0.0f, 0.0f);
+	Vector3D<float> minBounds(-45.0f, -25.0f, -15.0f);
+	Vector3D<float> maxBounds(30.0f, 15.0f, 15.0f);
+	float pSize = 0.45f;
+	float lifeT = 4.0f;
+	float freq = 45.0f;
+	Vector4 pColor = Vector4(0.8f, 0.95f, 1.0f, 1.0f);
+
+	m_particleSystem = new ParticleSystem(gravity, minBounds, maxBounds, Particle::TYPE::MOVING);
+	m_ForceSystem = new ForceSystem(m_particleSystem);
+
+	// 1) EMISOR: nace en la derecha (X = 14.0), bajo las palas (Y = 0.5) y sale recto en -X
+	Vector3D<float> pos(14.0f, 0.5f, 0.0f);
+	Vector3D<float> dir(-1.0f, 0.0f, 0.0f);
+
+	Emissor* emissor = new Emissor(
+		m_particleSystem,
+		pos,
+		dir,
+		new CilinderGeometry(pos, dir, 1.3f, 2.0f, 1.3f),
+		pSize,
+		lifeT,
+		pColor,
+		12.0f, 18.0f,
+		0.5f,
+		0.15f,
+		freq,
+		true,
+		Emissor::DENSITYFUNTION::NORMAL
+	);
+	emissor->setColorGradient(
+		Vector4(0.8f, 0.95f, 1.0f, 1.0f), // Blanco azulado (nace)
+		Vector4(0.1f, 0.4f, 1.0f, 1.0f)   // Azul eléctrico (muere)
+	);
+	m_particleSystem->addEmissor(emissor);
+
+	// AIRE: situado FUERA de la pared izquierda (X < -18.5)
+	// Solo afecta a las partículas cuando ya han salido del pinball y las curva suavemente hacia abajo
+	Vector3D<float> windPos(-24.5f, 5.0f, 0.0f);
+	Vector3D<float> windDir(0.0f, -1.0f, 0.0f);
+	CilinderGeometry* windVolume = new CilinderGeometry(
+		windPos,
+		windDir,
+		6.0f,  // Radio: cubre desde X = -18.5 aprox. hacia la izquierda (-30.5)
+		20.0f, // Altura vertical de la zona de viento
+		6.0f
+	);
+	AirForceEmissor* airEmissor = new AirForceEmissor(
+		windPos,
+		windDir,
+		windVolume,
+		Vector3D<float>(0.0f, -12.0f, 0.0f), // Empuje LEVE hacia abajo (-Y)
+		1.5f,
+		0.3f,
+		true
+	);
+	m_ForceSystem->addForceEmmiter(airEmissor);
+
+
+	// =========================================================
+	// CANTIDAD DE VIDAS
+	// =========================================================
+	crearIndicadorVidas();
+	
+	delete _fondo;
+	_fondo = new FondoSynthwave();
 }
 
 void PinballScene::update(float t)
 {
 	if (!_activa || !_gestor) return;
 	_gestor->update(t);
+	if (_fondo) _fondo->update(t);
+
+	if (m_ForceSystem) m_ForceSystem->update(t);
+	if (m_particleSystem) m_particleSystem->update(t);
+
+	// Animación continua de color para las esferas de vidas
+	_tiempoColorVidas += t * 3.0f;
+	for (size_t i = 0; i < _esferasVidas.size(); ++i) {
+		if (_esferasVidas[i]) {
+			float fase = _tiempoColorVidas + static_cast<float>(i) * 1.2f;
+			float r = 0.5f + 0.5f * std::sin(fase);
+			float g = 0.5f + 0.5f * std::sin(fase + 2.094f);
+			float b = 0.5f + 0.5f * std::sin(fase + 4.188f);
+			_esferasVidas[i]->color = Vector4(r, g, b, 1.0f);
+		}
+	}
 }
 
 void PinballScene::cleanup()
 {
+	limpiarIndicadorVidas();
 	SetCameraLocked(false);
 	delete _gestor;
 	_gestor = nullptr;
+	delete _fondo;
+	_fondo = nullptr;
+	delete m_ForceSystem;
+	m_ForceSystem = nullptr;
+	delete m_particleSystem;
+	m_particleSystem = nullptr;
+
 }
 
 void PinballScene::keyPress(unsigned char key)
@@ -238,6 +353,11 @@ void PinballScene::keyPress(unsigned char key)
 		}
 		else {
 			_gestor->limpiar();
+			limpiarIndicadorVidas();
+			delete m_ForceSystem;
+			m_ForceSystem = nullptr;
+			delete m_particleSystem;
+			m_particleSystem = nullptr;
 			SetCameraLocked(false);
 		}
 		break;
@@ -266,4 +386,67 @@ void PinballScene::onCollision(PxActor* actor1, PxActor* actor2)
 {
 	if (!_activa || !_gestor) return;
 	_gestor->onCollision(actor1, actor2);
+}
+void PinballScene::crearIndicadorVidas()
+{
+	limpiarIndicadorVidas();
+	_vidas = 3;
+	_tiempoColorVidas = 0.0f;
+
+	float radio = 1.5f;       // Más grandes
+	float posX = -23.5f;      // Un poco más separadas de la pared (X = -18.5)
+	float startY = 43.0f;
+	float separacionY = 3.8f; // Mayor separación para que no se toquen
+
+	for (int i = 0; i < _vidas; ++i) {
+		PxTransform* tr = new PxTransform(PxVec3(posX, startY - i * separacionY, 0.0f));
+		PxShape* shape = CreateShape(PxSphereGeometry(radio));
+		RenderItem* item = new RenderItem(shape, tr, Vector4(1.0f, 1.0f, 1.0f, 1.0f));
+
+		_transformsVidas.push_back(tr);
+		_esferasVidas.push_back(item);
+	}
+}
+
+void PinballScene::quitarUnaVida()
+{
+	if (_vidas <= 0) return;
+
+	_vidas--;
+	if (!_esferasVidas.empty()) {
+		RenderItem* item = _esferasVidas.back();
+		if (item) item->release();
+		_esferasVidas.pop_back();
+	}
+	if (!_transformsVidas.empty()) {
+		delete _transformsVidas.back();
+		_transformsVidas.pop_back();
+	}
+}
+
+void PinballScene::limpiarIndicadorVidas()
+{
+	for (RenderItem* item : _esferasVidas) {
+		if (item) item->release();
+	}
+	_esferasVidas.clear();
+
+	for (PxTransform* tr : _transformsVidas) {
+		delete tr;
+	}
+	_transformsVidas.clear();
+}
+void PinballScene::desactivar()
+{
+	if (!_activa) return;
+	_activa = false;
+	_gestor->limpiar();
+	limpiarIndicadorVidas();
+	delete _fondo;
+	_fondo = nullptr;
+	delete m_ForceSystem;
+	m_ForceSystem = nullptr;
+	delete m_particleSystem;
+	m_particleSystem = nullptr;
+	SetCameraLocked(false);
 }

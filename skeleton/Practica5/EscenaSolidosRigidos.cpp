@@ -1,4 +1,5 @@
 #include <ctype.h>
+#include <iostream>
 #include "EscenaSolidosRigidos.h"
 
 EscenaSolidosRigidos::EscenaSolidosRigidos()
@@ -17,6 +18,7 @@ EscenaSolidosRigidos::EscenaSolidosRigidos()
 
 EscenaSolidosRigidos::~EscenaSolidosRigidos()
 {
+
 }
 
 void EscenaSolidosRigidos::init(PxPhysics* physics, PxScene* scene)
@@ -28,17 +30,19 @@ void EscenaSolidosRigidos::init(PxPhysics* physics, PxScene* scene)
 
 void EscenaSolidosRigidos::update(float t)
 {
-	if (!_activa) return;
+	if (!_activa || !_sistema) return;
 
 	_sistema->update(t);
 }
 
 void EscenaSolidosRigidos::cleanup()
 {
+	_activa = false;
 	delete _sistema; _sistema = nullptr;
 	delete _suelo; _suelo = nullptr;
 	delete _bloqueado; _bloqueado = nullptr;
 	delete _bloqueadoInerciaManual; _bloqueadoInerciaManual = nullptr;
+
 }
 
 void EscenaSolidosRigidos::keyPress(unsigned char key)
@@ -46,6 +50,9 @@ void EscenaSolidosRigidos::keyPress(unsigned char key)
 	switch (toupper(key)) {
 	case 'Y':
 		_activa = !_activa;
+		if (_activa && !_sistema) {
+			_sistema = new SistemaSolidoRigido(_physics, _scene);
+		}
 		break;
 
 	case '1':
@@ -68,7 +75,6 @@ void EscenaSolidosRigidos::keyPress(unsigned char key)
 		if (!_activa) break;
 		_sistema->agregar(SistemaSolidoRigido::crearCajaDinamica(_physics, _scene, PxTransform(Vector3(0.0f, 20.0f, 0.0f)), Vector3(1.0f, 1.0f, 1.0f), 1.0f, Vector4(0.9f, 0.2f, 0.2f, 1.0f), 8.0f));
 		_sistema->agregar(SistemaSolidoRigido::crearCajaDinamica(_physics, _scene, PxTransform(Vector3(10.0f, 20.0f, 0.0f)), Vector3(1.0f, 1.0f, 1.0f), 1.0f, Vector4(0.9f, 0.2f, 0.2f, 1.0f), 8.0f));
-		break;
 		break;
 
 	case '3':

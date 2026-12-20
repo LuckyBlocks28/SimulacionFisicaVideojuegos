@@ -35,6 +35,8 @@ public:
 	static Vector3 ejercicio9_1();
 	static Vector3 ejercicio9_2();
 
+	bool isActive() const noexcept { return _activa; }
+
 protected:
 	void comprobarRotacion(int numero, int subindice, PxQuat respuesta, PxQuat esperado);
 	void comprobarPosicion(int numero, int subindice, Vector3 respuesta, Vector3 esperado);

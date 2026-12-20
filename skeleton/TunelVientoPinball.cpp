@@ -58,11 +58,11 @@ void TunelVientoPinball::update(float t)
 
 	ObjetoPinball::update(t);
 
-	// 1. Los sistemas de fuerzas aplican el torbellino sobre las partículas
+	// Los sistemas de fuerzas aplican el torbellino sobre las partículas
 	if (_fsEntrada) _fsEntrada->update(t);
 	if (_fsSalida)  _fsSalida->update(t);
 
-	// 2. Los sistemas de partículas actualizan sus Emissor e integran las partículas
+	// Los sistemas de partículas actualizan sus Emissor e integran las partículas
 	if (_psEntrada) _psEntrada->update(t);
 	if (_psSalida)  _psSalida->update(t);
 
@@ -89,6 +89,10 @@ void TunelVientoPinball::update(float t)
 			(p.z >= -1.0f && p.z <= 1.0f);
 
 		if (enEntrada) {
+			if (_onEnter) {
+				_onEnter(); 
+			}
+
 			d->wakeUp();
 			d->setRigidDynamicLockFlag(PxRigidDynamicLockFlag::eLOCK_LINEAR_Z, false);
 			d->setActorFlag(PxActorFlag::eDISABLE_GRAVITY, true);
@@ -107,6 +111,7 @@ void TunelVientoPinball::update(float t)
 	}
 
 	case EstadoTunel::ENTRANDO_Z:
+		// Quitar _onEnter() de aquí
 		d->wakeUp();
 		_vientoEntrarZ.updateForce(_pelota->getSolido());
 		if (p.z <= _profundidadZ) {
@@ -175,7 +180,7 @@ void TunelVientoPinball::inicializarTorbellinos()
 	Vector3D<float> posOut(_salida.x, _salida.y, _salida.z);
 	Vector3D<float> dirAfuera(0.0f, 0.0f, 1.0f);
 
-	// 1. Sistemas de partículas (bounds ajustados al tablero)
+	//Sistemas de partículas (bounds ajustados al tablero)
 	_psEntrada = new ParticleSystem(
 		Vector3D<float>(0.0f, 0.0f, 0.0f),
 		Vector3D<float>(_entrada.x - 4.0f, _entrada.y - 4.0f, -5.0f),
@@ -192,7 +197,7 @@ void TunelVientoPinball::inicializarTorbellinos()
 	);
 	_fsSalida = new ForceSystem(_psSalida);
 
-	// 2. Emisores de partículas establecidos (al estilo Scene4)
+	// Emisores de partículas establecidos (al estilo Scene4)
 	float pSize = 0.18f;
 	float lifeT = 1.0f;
 	float freq = 45.0f;

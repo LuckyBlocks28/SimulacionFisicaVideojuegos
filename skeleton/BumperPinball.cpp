@@ -116,6 +116,10 @@ void BumperPinball::onCollision(ObjetoPinball* otro)
 {
 	if (!otro || otro->getTipo() != "pelota") return;
 
+	if (_onHit) {
+		_onHit();
+	}
+
 	// Activar el ciclo multicolor cada vez que golpea la pelota
 	_tiempoColor = _duracionColor;
 	_detonarExplosion = true;

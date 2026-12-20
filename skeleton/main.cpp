@@ -33,6 +33,8 @@
 #include "Practica5/EjerciciosCuaterniones.h"
 #include "Practica5/EscenaJoints.h"
 #include "PinballScene.h"
+#include "MenuScene.h"
+#include "FondoSynthwave.h"
 
 
 #include <foundation/PxSimpleTypes.h>
@@ -66,6 +68,13 @@ EjerciciosCuaterniones gEjerciciosP5;
 EscenaJoints gEscenaJoints;
 
 PinballScene gPinballScene;
+MenuScene gMenuScene;
+bool gMenuActivo = false;
+bool gGameOverActivo = false;
+int gPuntuacionFinal = 0;
+float gTimerGameOver = 0.0f;
+const float gDuracionGameOver = 4.0f;
+FondoSynthwave* gFondoGameOver = nullptr;
 
 // Global variables for physics timing. We use a fixed timestep for physics simulation, and accumulate time to determine when to step the physics simulation.
 double gPhysicsTimeAccumulator = 0.0;
@@ -121,6 +130,7 @@ void initPhysics(bool interactive)
 	gEscenaJoints.init(gPhysics, gScene);
 
 	gPinballScene.init(gPhysics, gScene);
+	gMenuScene.init(gPhysics, gScene);
 
 	// Registrar las prácticas/escenas del curso;
 	SceneManager::instance().registerScene<EmptyScene>("EscenaVacia");
@@ -132,10 +142,8 @@ void initPhysics(bool interactive)
 	SceneManager::instance().registerScene<Scene6>("Escena5");
 
 	
-
-	
 	// Cargar la escena inicial
-	SceneManager::instance().changeScene("Escena0");
+	SceneManager::instance().changeScene("EscenaVacia");
 	
 }
 
@@ -155,11 +163,53 @@ void stepPhysics(bool interactive, double t)
 	// This loop allows for multiple physics steps if the accumulated time exceeds the fixed timestep
 	while (gPhysicsTimeAccumulator >= gFixedTimestep)
 	{
-		gEscenaP5.update(static_cast<float>(gFixedTimestep));
-		gEscenaJoints.update(static_cast<float>(gFixedTimestep));
+		if(gEscenaP5.isActive()) 
+			gEscenaP5.update(static_cast<float>(gFixedTimestep));
+		if (gEscenaJoints.isActive()) gEscenaJoints.update(static_cast<float>(gFixedTimestep));
+
+		gMenuScene.update(static_cast<float>(gFixedTimestep));
+		if (gMenuScene.debeIniciarPinball()) {
+			gMenuScene.resetTrigger();
+			gMenuScene.desactivar();
+			gMenuActivo = false;
+			SetCameraLocked(false);
+
+			// Simulamos la pulsación de 'Z' para activar PinballScene
+			gPinballScene.keyPress('Z');
+		}
 
 		gPinballScene.update(static_cast<float>(gFixedTimestep));
+		if (gPinballScene.isActive()) {
+			display_text = "PUNTOS: " + std::to_string(gPinballScene.getPuntuacion());
 
+			// ¿Se ha quedado sin vidas?
+			if (gPinballScene.isGameOver()) {
+				gPuntuacionFinal = gPinballScene.getPuntuacion();
+				gPinballScene.resetGameOver();
+				gPinballScene.desactivar(); // Limpia el tablero
+
+				gGameOverActivo = true;
+				gTimerGameOver = 0.0f;
+				display_text = "";
+			}
+		}
+		else {
+			display_text = "";
+		}
+		if (gGameOverActivo) {
+			if (gFondoGameOver) gFondoGameOver->update(static_cast<float>(gFixedTimestep)); // Animamos las ondas
+
+			gTimerGameOver += static_cast<float>(gFixedTimestep);
+			if (gTimerGameOver >= gDuracionGameOver) {
+				delete gFondoGameOver;
+				gFondoGameOver = nullptr;
+
+				gGameOverActivo = false;
+				gMenuActivo = true;
+				SetCameraLocked(false); // Liberamos antes de que MenuScene bloquee la suya
+				gMenuScene.activar();
+			}
+		}
 		// simulate() arranca la simulación de forma asíncrona en el hilo de físicas
 		gScene->simulate(static_cast<PxReal>(gFixedTimestep));
 
@@ -184,6 +234,10 @@ void cleanupPhysics(bool interactive)
 		gEscenaJoints.cleanup();
 		gEjerciciosP5.cleanup();
 
+		delete gFondoGameOver;
+		gFondoGameOver = nullptr;
+
+		gMenuScene.cleanup();
 		gPinballScene.cleanup();
 
 		gScene->release();
@@ -223,19 +277,101 @@ void cleanupPhysics(bool interactive)
 		gFoundation = nullptr;
 	}
 }
+void limpiarEscenasEspeciales()
+{
+	// Limpiar menú si está activo
+	if (gMenuScene.isActive()) {
+		gMenuScene.desactivar();
+	}
+	gMenuActivo = false;
+
+	// Limpiar Game Over si está activo
+	if (gGameOverActivo) {
+		delete gFondoGameOver;
+		gFondoGameOver = nullptr;
+		gGameOverActivo = false;
+	}
+
+	// Limpiar Pinball si está activo
+	if (gPinballScene.isActive()) {
+		gPinballScene.desactivar();
+	}
+
+	// Desbloquear cámara y limpiar texto
+	SetCameraLocked(false);
+	display_text = "";
+}
 
 // Function called when a key is pressed
 void keyPress(unsigned char key, const PxTransform& camera)
 {
 	PX_UNUSED(camera);
 
-	gEscenaP5.keyPress(key);
-	gEjerciciosP5.keyPress(key);
-	gEscenaJoints.keyPress(key);
+	unsigned char k = static_cast<unsigned char>(toupper(key));
 
-	gPinballScene.keyPress(key);
+	// Si hay una escena de Práctica 5 activa, ella "secuestra" los números 0..9
+	bool p5Activa = gEscenaP5.isActive() || gEjerciciosP5.isActive() || gEscenaJoints.isActive();
 
-	SceneManager::instance().keyPress(key, camera);
+	if (p5Activa) {
+		// Permitir desactivarla con su propia tecla
+		if (k == 'Y' && gEscenaP5.isActive()) {
+			gEscenaP5.keyPress(key);
+			if (!gEscenaP5.isActive()) gEscenaP5.cleanup();
+			return;
+		}
+		if (k == 'C' && gEjerciciosP5.isActive()) {
+			gEjerciciosP5.keyPress(key);
+			if (!gEjerciciosP5.isActive()) gEjerciciosP5.cleanup();
+			return;
+		}
+		if (k == 'U' && gEscenaJoints.isActive()) {
+			gEscenaJoints.keyPress(key);
+			if (!gEscenaJoints.isActive()) gEscenaJoints.cleanup();
+			return;
+		}
+
+		// Cualquier número (0..9) o tecla interna (Q, E, etc.) va SOLO a la escena activa
+		if (gEscenaP5.isActive())     gEscenaP5.keyPress(key);
+		if (gEjerciciosP5.isActive()) gEjerciciosP5.keyPress(key);
+		if (gEscenaJoints.isActive()) gEscenaJoints.keyPress(key);
+		return; // <-- Evita que salte al SceneManager
+	}
+
+	// Si NO hay escena P5 activa, las teclas numéricas y 'V' cambian de práctica normalmente
+	if ((k >= '0' && k <= '5') || k == 'V') {
+		limpiarEscenasEspeciales();
+		SceneManager::instance().keyPress(key, camera);
+		return;
+	}
+
+	// Pinball / Menú inicial ('Z')
+	if (k == 'Z') {
+		limpiarEscenasEspeciales();
+		SceneManager::instance().changeScene("EscenaVacia");
+
+		gMenuActivo = true;
+		gMenuScene.activar();
+		return;
+	}
+
+	//  Activar escenas especiales de Práctica 5 ('Y', 'U', 'C')
+	if (k == 'Y' || k == 'U' || k == 'C') {
+		limpiarEscenasEspeciales();
+		SceneManager::instance().changeScene("EscenaVacia");
+
+		gEscenaP5.keyPress(key);
+		gEjerciciosP5.keyPress(key);
+		gEscenaJoints.keyPress(key);
+		return;
+	}
+
+	// Resto de teclas (controles del Pinball o de la escena del curso actual)
+	if (gPinballScene.isActive()) {
+		gPinballScene.keyPress(key);
+	}
+	else {
+		SceneManager::instance().keyPress(key, camera);
+	}
 }
 void keyRelease(unsigned char key)
 {
@@ -243,10 +379,16 @@ void keyRelease(unsigned char key)
 }
 void onCollision(physx::PxActor* actor1, physx::PxActor* actor2)
 {
+
 	gPinballScene.onCollision(actor1, actor2);
+
 
 	PX_UNUSED(actor1);
 	PX_UNUSED(actor2);
+}
+void mouseClick(int button, int state, int x, int y)
+{
+	gMenuScene.mouseClick(button, state, x, y);
 }
 
 

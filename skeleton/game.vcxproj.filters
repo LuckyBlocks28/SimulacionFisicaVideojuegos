@@ -131,6 +131,15 @@
     <ClCompile Include="TunelVientoPinball.cpp">
       <Filter>Pinball\EscenaJuego\Objetos</Filter>
     </ClCompile>
+    <ClCompile Include="ObstaculoCajaPinball.cpp">
+      <Filter>Pinball\EscenaJuego\Objetos</Filter>
+    </ClCompile>
+    <ClCompile Include="FondoSynthwave.cpp">
+      <Filter>Pinball</Filter>
+    </ClCompile>
+    <ClCompile Include="MenuScene.cpp">
+      <Filter>Pinball\MenuScene</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Render\Camera.h">
@@ -292,6 +301,12 @@
     <ClInclude Include="TunelVientoPinball.h">
       <Filter>Pinball\EscenaJuego\Objetos</Filter>
     </ClInclude>
+    <ClInclude Include="FondoSynthwave.h">
+      <Filter>Pinball</Filter>
+    </ClInclude>
+    <ClInclude Include="MenuScene.h">
+      <Filter>Pinball\MenuScene</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">
@@ -329,6 +344,9 @@
     </Filter>
     <Filter Include="Pinball\EscenaJuego\Objetos">
       <UniqueIdentifier>{89618838-932b-44ba-819e-bfa1432d096c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Pinball\MenuScene">
+      <UniqueIdentifier>{c6aa94f2-8f93-43b6-b804-72c1389ec333}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

@@ -21,6 +21,7 @@ void EjerciciosCuaterniones::init(PxPhysics* physics, PxScene* scene)
 
 void EjerciciosCuaterniones::cleanup()
 {
+	_activa = false;
 	limpiar();
 }
 

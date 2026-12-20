@@ -14,6 +14,7 @@ public:
 	void update(float t);
 	void cleanup();
 	void keyPress(unsigned char key);
+	bool isActive() const noexcept { return _activa; }
 
 protected:
 	void crear();

@@ -12,6 +12,8 @@ public:
 	void cleanup();
 	void keyPress(unsigned char key);
 
+	bool isActive() const noexcept { return _activa; }
+
 protected:
 	bool _activa;
 	PxPhysics* _physics;

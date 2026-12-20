@@ -7,6 +7,7 @@
 #include "CilinderGeometry.h"
 #include <random>
 #include <cmath>
+#include <functional>
 
 class TunelVientoPinball : public ObjetoPinball {
 public:
@@ -28,6 +29,8 @@ public:
 	void onCollision(ObjetoPinball* otro) override;
 
 	void setPelota(ObjetoPinball* p) { _pelota = p; }
+
+	void setOnEnter(std::function<void()> cb) { _onEnter = cb; }
 
 private:
 	PxVec3 _entrada;
@@ -58,4 +61,6 @@ private:
 	EstadoTunel _estado = EstadoTunel::INACTIVO;
 	ObjetoPinball* _pelota = nullptr;
 	float _cooldown = 0.0f;
+
+	std::function<void()> _onEnter = nullptr;
 };
